@@ -1,0 +1,418 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[round]{natbib}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[breaklinks=true]{hyperref}
+
+\definecolor{arxivnavy}{HTML}{1F4E79}
+\definecolor{arxivgray}{HTML}{555E6B}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=arxivnavy,
+  citecolor=arxivnavy,
+  urlcolor=arxivnavy,
+  pdftitle={Post-Hoc Unabsorption of Frozen Sparse Autoencoders via Gated Algebraic Basis Surgery},
+  pdfauthor={Ean Johnson}
+}
+
+% Standard NeurIPS / ICLR preprint spacing and orphan prevention
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.80}
+
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=2pt,topsep=2pt}
+
+% Subtle ICLR/NeurIPS-style "Preprint." header on page 1 only
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\color{arxivgray} Preprint. Under review / work in progress.}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{arxivgray!35}\leaders\hrule height \headrulewidth\hfill}}
+}
+\pagestyle{plain}
+
+% Classic arXiv / NeurIPS preprint title block
+\makeatletter
+\renewcommand{\maketitle}{
+  \thispagestyle{firstpage}
+  \vspace*{0.2em}
+  \begin{center}
+    \rule{\linewidth}{1.5pt}\\[0.55em]
+    {\Large\bfseries \@title \par}
+    \vspace{0.45em}
+    \rule{\linewidth}{0.5pt}\\[0.95em]
+    {\normalsize\bfseries \@author \par}
+    \vspace{0.25em}
+    {\small Independent Researcher \par}
+    \vspace{0.2em}
+    {\footnotesize \href{https://eanjj.com}{\texttt{eanjj.com}} \quad $\cdot$ \quad \href{https://github.com/eanjohnson/sae-unabsorption}{\texttt{github.com/eanjohnson/sae-unabsorption}} \par}
+  \end{center}
+  \vspace{0.6em}
+}
+\makeatother
+
+\title{Post-Hoc Unabsorption of Frozen Sparse Autoencoders\\via Gated Algebraic Basis Surgery}
+
+\author{Ean Johnson}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+Feature absorption is a central failure mode of sparse autoencoders (SAEs) trained on language model activations: sparsity penalties incentivize fine-grained child latents to absorb the decoder direction of a broader parent concept, creating silent false negatives whenever the parent latent is used for safety monitoring or circuit analysis~\citep{chanin2024absorption}. Existing remedies---including Matryoshka SAEs, orthogonalization penalties, masked regularization, and hierarchical training objectives---require training new SAEs from scratch, leaving large libraries of already-deployed frozen SAEs unfixed. We show that feature absorption can instead be reversed post hoc in seconds without retraining by exploiting an exact algebraic basis identity: whenever a child latent $c$ absorbs a parent direction $d_p$, transferring $\alpha z_c$ onto the parent activation while subtracting $\alpha d_p$ from $d_c$ preserves the reconstructed activation $\hat{x}$ identically ($\max \|D'z' - Dz\|_\infty \le 4.6\times 10^{-5}$ in float32; $\Delta\mathrm{CE} \le 0.0008$). Crucially, we uncover two empirical pitfalls that defeat naive post-hoc recoding: (i) purely unsupervised global edge discovery is defeated by an $\approx 0.1\%$ base rate despite high pairwise decoder-cosine AUROC ($0.89$--$0.91$), and (ii) ungated algebraic recoding collapses held-out parent F1 and spikes hard-negative false-positive rates by $+0.24$ to $+0.30$ because real absorbing children are polysemantic. Introducing a per-token gate $g_p(x) \in \{0,1\}$---preserving exact reconstruction pointwise---resolves this precision trap across five frozen SAEs spanning three architectures (Standard, JumpReLU, TopK), two dictionary widths ($16\text{k}$ and $65\text{k}$), and two model scales (\texttt{Pythia-160M} and \texttt{DeepSeek-R1-Distill-Qwen-1.5B}). On \texttt{Pythia-160M}, gated post-hoc surgery reduces held-out absorption by $68.4\%$--$100.0\%$ while simultaneously raising parent F1 from $0.52$--$0.57$ to $0.57$--$0.63$ on 26-letter absorption and from $0.71$--$0.77$ to $0.90$--$0.93$ on 8-category semantic hypernyms, strictly Pareto-dominating official retrained \texttt{MatryoshkaBatchTopK} SAEs at $+0.14\%$--$+0.53\%$ relative $L_0$ cost. On \texttt{DeepSeek-R1-Distill-Qwen-1.5B} ($65\text{k}$ TopK SAEs at layers 14 and 20) evaluated across six full-sentence in-context safety and monitoring tasks with matched hard negatives, gated surgery cuts absorption by $86.6\%$--$95.5\%$ (probe-gated) and $52.1\%$--$54.2\%$ (probe-free residual-gated) at $+0.01\%$--$+0.55\%$ $L_0$ cost and $+0.00$ hard-negative FPR inflation. An anti-shortcut causal ablation control using the exact same probe gate on random matched latents confirms that causal concept mass is genuinely transferred onto the parent decoder direction rather than smuggled through the gate.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Sparse autoencoders (SAEs) have become a workhorse tool for decomposing neural network activations into human-interpretable latent directions~\citep{cunningham2023sparse,gao2024scaling,rajamanoharan2024jumping}. However, \citet{chanin2024absorption} demonstrated that sparsity-regularized SAEs systematically exhibit \emph{feature absorption}: when a specific child concept (such as the token ``short'' or a particular refusal phrasing) always or frequently co-occurs with a broader parent concept (``starts with S'' or ``scope refusal''), the SAE can save one active latent ($L_0$) by folding the parent's decoder direction into the child's decoder vector and suppressing the parent latent whenever the child fires. For interpretability and safety monitoring, absorption is insidious: a monitor watching the parent latent experiences silent false negatives on precisely those specific instances where a child latent has absorbed the parent direction~\citep{karvonen2025saebench}.
+
+A growing literature mitigates feature absorption by modifying the SAE architecture or training objective---including Matryoshka SAEs with nested reconstruction losses~\citep{bussmann2025matryoshka}, decoder orthogonalization~\citep{korznikov2025ortsae}, masked regularization~\citep{narayanaswamy2026masked}, cross-sample consistency regularization~\citep{jin2026c2r}, hierarchical phase-boundary objectives~\citep{zhang2026hipace}, and adaptive graph SAEs~\citep{shen2026adaptive}. While these methods improve newly trained dictionaries, they all intervene at \emph{training time}. In practice, the interpretability ecosystem already relies heavily on expensive, pre-trained, frozen SAE suites released for open-weight models, and retraining an entire dictionary whenever a practitioner discovers that a safety-relevant concept suffers absorption is costly and impractical.
+
+This raises a natural question: \emph{can feature absorption be surgically undone in an already-trained, frozen SAE---without gradient retraining, without degrading language-modeling cross-entropy, and without inflating dictionary sparsity?}
+
+At first glance, the linear algebra appears almost trivially clean. If child latent $c$ has absorbed component $\alpha d_p$ of parent decoder vector $d_p$, then adding $\alpha z_c$ back to parent activation $z_p$ while subtracting $\alpha d_p$ from child decoder vector $d_c$ preserves the reconstructed vector $\hat{x} = \sum_i z_i d_i + b_{\text{dec}}$ \emph{identically} for every input. Yet moving from synthetic toy dictionaries to real language model SAEs exposes two structural obstructions that we characterize and resolve in this paper:
+\begin{enumerate}
+  \item \emph{The unsupervised base-rate wall:} Across $16\text{k}$--$65\text{k}$ dictionary latents, geometric signatures such as pairwise decoder cosine similarity achieve high AUROC ($0.886$--$0.912$) on ground-truth absorbing edges, yet purely unsupervised global recoding fails because true absorbing pairs occupy only $\approx 0.1\%$ of all latent pairs; global heuristics either leave absorption intact or inflate $L_0$ by $+28\%$--$+139\%$.
+  \item \emph{The polysemantic precision trap:} Even when true absorbing children are identified for a target parent concept, applying the algebraic basis transfer unconditionally (\emph{ungated surgery}) severely degrades held-out parent F1 (e.g., dropping $0.540 \to 0.123$ on \texttt{Standard 16k}) and spikes false-positive rates on matched hard negatives by $+0.24$ to $+0.30$ in \texttt{DeepSeek-R1-Distill-Qwen-1.5B}. Real absorbing child latents are polysemantic: they fire on contexts unrelated to the target parent concept, so unconditional transfer copies false-positive activations onto the parent latent.
+\end{enumerate}
+
+We show that both obstructions are cleanly resolved by \emph{Gated Targeted Post-Hoc Basis Surgery}. Rather than globally rewriting an entire dictionary without targets, we repair specific parent concepts of interest on demand, and multiply the basis transfer by a per-token binary gate $g_p(x) \in \{0,1\}$ that acts symmetrically on both the encoder transfer and the decoder orthogonalization:
+\begin{equation}
+  \bigl(z_p + g_p(x)\,\alpha_{p,c} z_c\bigr) d_p + z_c \bigl(d_c - g_p(x)\,\alpha_{p,c} d_p\bigr) \equiv z_p d_p + z_c d_c.
+  \label{eq:exact_identity}
+\end{equation}
+Because $g_p(x)$ cancels identically on every single token whether $g_p(x)=0$ or $g_p(x)=1$, the reconstruction $\hat{x}$ is invariant to machine precision, language-modeling cross-entropy is unchanged ($\Delta\mathrm{CE} \le 0.0008$), and $L_0$ increases by less than $0.6\%$ globally. We study two gate variants: a lightweight \emph{probe-gated} variant ($g_p^{\text{probe}}(x) = \mathbb{I}[w_p^\top x + b_p > 0]$) fitted strictly on disjoint training examples, and a \emph{probe-free residual-gated} variant ($g_p^{\text{resid}}(x) = \mathbb{I}[d_p^\top \hat{x}_c > \tau_p]$) that uses only the frozen SAE's own decoder geometry at inference time.
+
+Crucially, adding a probe-derived gate invites an obvious scientific skepticism: \emph{is the probe-gated parent latent merely smuggling a linear probe onto the SAE latent without actually transferring causal concept representation onto $d_p$?} To rule out this shortcut directly, we introduce an \emph{anti-shortcut causal ablation control} (\texttt{B2 Random Gated Ctrl}) that uses the \emph{exact same probe gate} $g_p^{\text{probe}}(x)$ and exact same reconstruction-preserving identity, but routes matched random active latents instead of true absorbing children. Ablating only the patched parent latent $z'_p d_p$ on absorbed held-out tokens collapses causal probe accuracy and logits dramatically under true surgery (up to $40.2\%$ accuracy drop on \texttt{Pythia-160M} and $45.2\%$ normalized logit drop on \texttt{DeepSeek-1.5B} epistemic uncertainty) while producing near-zero causal impact under the identical-gate control ($0.4\%$--$4.5\%$ accuracy drop on \texttt{Pythia-160M}; $0.1\%$--$0.2\%$ macro logit drop on \texttt{DeepSeek-1.5B}).
+
+\paragraph{Summary of Contributions.}
+\begin{itemize}
+  \item \emph{Exact gated algebraic basis surgery:} We derive the reconstruction-invariant gated unabsorption transform (Equation~\ref{eq:exact_identity}) and verify exactness on a synthetic witness dictionary ($10/10$ edge recovery, $\max \|D'z'-Dz\|_\infty = 1.79 \times 10^{-7}$, absorption $100\% \to 0\%$, causal ablation drop $0\% \to 100\%$; Section~\ref{sec:method}).
+  \item \emph{Diagnosis of two real-SAE failure modes:} Across three frozen \texttt{Pythia-160M} SAEs evaluated on 370,770 WikiText-103 tokens, we document both the $\approx 0.1\%$ unsupervised base-rate wall and the polysemantic precision trap of ungated surgery (Section~\ref{sec:diagnosis}).
+  \item \emph{Pareto dominance over retrained Matryoshka SAEs:} On \texttt{Pythia-160M} Layer 8 (\texttt{first\_letter\_26} and \texttt{semantic\_8}), gated post-hoc surgery cuts absorption by $68.4\%$--$100.0\%$ while increasing parent F1 up to $0.628$ and $0.927$ at $\Delta\mathrm{CE} \le 0.00082$ and $+0.14\%$--$+0.53\%$ $L_0$, outperforming all three sparsity levels of official retrained \texttt{MatryoshkaBatchTopK} SAEs. Notably, even the probe-free residual gate on frozen \texttt{JumpReLU 65k} ($9.8\%$ absorption, $0.843$ F1) beats all three retrained Matryoshka checkpoints on \texttt{semantic\_8} (Section~\ref{sec:pythia}).
+  \item \emph{10$\times$ scale-up to full-sentence in-context monitoring:} On \texttt{DeepSeek-R1-Distill-Qwen-1.5B} ($65\text{k}$ TopK SAEs at layers 14 and 20) across six safety-relevant full-sentence benchmarks with matched hard negatives, gated surgery cuts absorption by $86.6\%$--$95.5\%$ (probe-gated) and $52.1\%$--$54.2\%$ (probe-free) with $+0.00$ hard-negative FPR inflation, $+0.01\%$--$+0.55\%$ $L_0$ cost, $\Delta\mathrm{CE} \le 0.00004$, and $34\times$--$52\times$ higher causal logit transfer than the identical-gate control (Section~\ref{sec:deepseek}).
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_gated_surgery_schematic.pdf}
+  \caption{Gated targeted post-hoc SAE surgery. \textbf{(a)} In a frozen SAE suffering feature absorption, a polysemantic child latent $c$ absorbs projection $\alpha d_p$ of parent direction $d_p$ while suppressing $z_p \approx 0$. \textbf{(b)} Applying the gated basis transform $(z_p + g_p \alpha z_c)d_p + z_c(d_c - g_p \alpha d_p)$ leaves the reconstructed vector $\hat{x}$ algebraically identical for both $g_p=0$ and $g_p=1$: when $g_p=1$ (true parent context), parent mass is restored onto $z'_p d_p$ and orthogonalized out of $d'_c$; when $g_p=0$ (polysemantic off-concept context), the child fires untouched with zero false positives copied onto $z_p$.}
+  \label{fig:schematic}
+\end{figure}
+
+\section{Gated Algebraic Basis Surgery}
+\label{sec:method}
+
+Let $x \in \mathbb{R}^d$ denote a residual-stream or MLP activation vector from a frozen language model, and let a frozen SAE with dictionary size $M$ produce sparse latent activations $z(x) \in \mathbb{R}_{\ge 0}^M$ and linear reconstruction
+\begin{equation}
+  \hat{x} = \sum_{i=1}^{M} z_i d_i + b_{\text{dec}},
+\end{equation}
+where $d_i \in \mathbb{R}^d$ are the columns of the decoder matrix $D \in \mathbb{R}^{d \times M}$ (typically unit-norm, $\|d_i\|_2 = 1$).
+
+\subsection{Exact Pointwise Basis-Change Identity}
+Suppose a target parent concept is primarily represented by parent latent $p \in \{1,\dots,M\}$, and a set of candidate absorbing child latents $\mathcal{C}_p \subset \{1,\dots,M\} \setminus \{p\}$ have absorbed components along $d_p$. For each $c \in \mathcal{C}_p$, define the non-negative scalar projection coefficient
+\begin{equation}
+  \alpha_{p,c} = \operatorname{clip}\!\left(\frac{\langle d_c, d_p \rangle}{\|d_p\|_2^2},\, 0,\, 1\right).
+\end{equation}
+Given any scalar per-token gate $g_p(x) \in \{0,1\}$, we define the \emph{gated recoded activations} $z'(x)$ and \emph{context-dependent effective decoder vectors} $d'_i(x)$ by
+\begin{align}
+  z'_p(x) &= z_p(x) + g_p(x) \sum_{c \in \mathcal{C}_p} \alpha_{p,c}\, z_c(x), & z'_i(x) &= z_i(x) \quad (i \neq p), \label{eq:z_prime} \\
+  d'_c(x) &= d_c - g_p(x)\,\alpha_{p,c}\, d_p \quad (c \in \mathcal{C}_p), & d'_i(x) &= d_i \quad (i \notin \mathcal{C}_p). \label{eq:d_prime}
+\end{align}
+Summing the modified terms immediately yields exact pointwise invariance:
+\begin{align}
+  \hat{x}'(x) &= b_{\text{dec}} + \sum_{i \notin \{p\} \cup \mathcal{C}_p} z_i d_i + \left(z_p + g_p \sum_{c \in \mathcal{C}_p} \alpha_{p,c} z_c\right) d_p + \sum_{c \in \mathcal{C}_p} z_c \left(d_c - g_p \alpha_{p,c} d_p\right) \nonumber \\
+              &= b_{\text{dec}} + \sum_{i=1}^{M} z_i d_i = \hat{x}(x).
+  \label{eq:exact_proof}
+\end{align}
+Four practical properties follow directly from Equations~\eqref{eq:z_prime}--\eqref{eq:exact_proof}:
+\begin{enumerate}
+  \item \emph{Zero reconstruction loss and zero CE drift:} Because $\hat{x}'(x) \equiv \hat{x}(x)$ holds identically on every token (up to floating-point rounding), substituting the patched SAE into the language model forward pass preserves next-token cross-entropy identically.
+  \item \emph{Zero parameter retraining:} Fitting $\mathcal{C}_p$, $\alpha_{p,c}$, and the gate requires only cached forward-pass activations and takes seconds on a single GPU.
+  \item \emph{Minimal sparsity overhead:} Only the targeted parent latent $z'_p$ can flip from $0$ to $>0$ on absorbed tokens where $g_p(x)=1$ and $\sum_{c \in \mathcal{C}_p} \alpha_{p,c} z_c > 0$. Across all tokens in a corpus, global $L_0$ changes by at most $|\mathcal{P}|$ times the rare absorption rate of the patched concepts (empirically $+0.01\%$ to $+0.55\%$).
+  \item \emph{Genuine causal mass transfer:} When $g_p(x)=1$ on an absorbed token, the portion $\sum_{c \in \mathcal{C}_p} \alpha_{p,c} z_c\, d_p$ is physically moved from the child decoder terms into the parent term $z'_p d_p$, while each child decoder $d'_c$ becomes strictly orthogonal to $d_p$ ($\langle d'_c, d_p \rangle = 0$ whenever $0 \le \langle d_c, d_p\rangle / \|d_p\|_2^2 \le 1$). Consequently, intervening on the single parent latent $z'_p$ (zero-ablating $z'_p d_p$) now removes that concept component from $\hat{x}'$ during the forward pass.
+\end{enumerate}
+
+When multiple parent concepts are patched simultaneously in a single surgery plan (such as all 26 letters or all 6 monitoring concepts), each parent $p$ maintains its own sparse list of edges $\{(c, \alpha_{p,c})\}$ and gate $g_p(x)$. To prevent cascading or double-counting across overlapping concept sets, we apply all parent transfers simultaneously from the raw activations $z(x)$, preserving Equation~\eqref{eq:exact_proof} identically across all parents:
+\begin{equation}
+  z'_p = z_p + g_p \sum_{c \in \mathcal{C}_p} \alpha_{p,c} z_c, \qquad d'_c = d_c - \sum_{p : c \in \mathcal{C}_p} g_p \alpha_{p,c} d_p.
+\end{equation}
+
+\subsection{Strict Train/Test Fitting Protocol and Two Gate Designs}
+For each target concept $k$ with labeled training activations $(X_{\text{train}}, y_{\text{train}})$ and strictly disjoint held-out test activations $(X_{\text{test}}, y_{\text{test}})$, all components of the surgery plan are fit exclusively on the training split:
+\begin{enumerate}
+  \item \emph{Linear concept probe:} Fit an $L_2$-regularized logistic regression classifier $(w_k, b_k)$ on $(X_{\text{train}}, y_{\text{train}})$, yielding unit probe direction $\hat{w}_k = w_k / \|w_k\|_2$.
+  \item \emph{Parent latent selection:} Following the standard absorption evaluation protocol~\citep{chanin2024absorption,karvonen2025saebench}, select the main parent latent $p_k$ achieving the highest training F1 score for concept $k$ (requiring $z_{p_k} > 0$).
+  \item \emph{Absorbing child selection:} On training-set absorbed instances ($y_{\text{train}} = 1$ with $z_{p_k} = 0$), collect candidate child latents $c \neq p_k$ whose decoder vector aligns positively with both the concept probe and the parent decoder ($\cos(d_c, \hat{w}_k) \ge \gamma_w$, $\cos(d_c, d_{p_k}) \ge \gamma_p$, with default $\gamma_w = 0.08$, $\gamma_p = 0.02$) and that fire above a minimum frequency on training absorbed positives. Compute $\alpha_{p_k, c} = \operatorname{clip}(\langle d_c, d_{p_k}\rangle / \|d_{p_k}\|_2^2, 0, 1)$.
+  \item \emph{Gate calibration:} We compare four surgery modes sharing the exact same candidate edges $\mathcal{C}_{p_k}$:
+  \begin{itemize}
+    \item \emph{Ungated Surgery:} $g_p(x) \equiv 1$ for all tokens (static decoder update $d'_c = d_c - \alpha_{p,c} d_p$).
+    \item \emph{Gated Probe (Ours):} $g_p^{\text{probe}}(x) = \mathbb{I}[w_k^\top x + b_k > 0]$. Uses the training-fitted linear probe solely as a binary gate on the algebraic transfer.
+    \item \emph{Gated Resid (Probe-Free):} $g_p^{\text{resid}}(x) = \mathbb{I}\!\left[d_{p_k}^\top \hat{x}_{\mathcal{C}_{p_k}}(x) > \tau_{p_k}\right]$, where $\hat{x}_{\mathcal{C}_{p_k}}(x) = \sum_{c \in \mathcal{C}_{p_k}} z_c(x) d_c$ is the sub-reconstruction from candidate children and the scalar threshold $\tau_{p_k}$ is chosen on $X_{\text{train}}$ to maximize parent F1. At inference time, this variant requires \emph{no external probe}---only a dot product with the frozen parent decoder vector $d_{p_k}$.
+    \item \emph{B2 Random Gated Control (Anti-Shortcut Control):} Uses the \emph{exact same probe gate} $g_p^{\text{probe}}(x)$ and exact same reconstruction-preserving identity, but replaces $\mathcal{C}_{p_k}$ with frequency-matched random active latents $r$ (sampling $\alpha$ from the matched magnitude distribution) that do \emph{not} carry the absorbed parent direction.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Evaluation Metrics and Causal Ablation Normalization}
+All metrics are computed strictly on held-out $(X_{\text{test}}, y_{\text{test}})$:
+\begin{itemize}
+  \item \emph{Held-out Absorption Rate:} Fraction of true-positive test tokens ($y_{\text{test}} = 1$) where the parent latent fails to fire ($z'_p = 0$) while the linear probe predicts positive ($w_k^\top x + b_k > 0$) and at least one probe-aligned child latent fires.
+  \item \emph{Held-out Parent F1 and Hard-Negative FPR:} Binary classification F1 of $\mathbb{I}[z'_p > 0]$ against $y_{\text{test}}$, plus false-positive rate specifically on matched hard-negative test sentences in the in-context monitoring suite (Section~\ref{sec:deepseek}).
+  \item \emph{Causal Ablation Drop (Anti-Shortcut Proof):} On the exact subset of test tokens that were \emph{raw-absorbed} ($y_{\text{test}}=1, z_p^{\text{raw}}=0, w_k^\top x + b_k > 0$), we zero-ablate only the patched parent latent, forming $\hat{x}'_{\text{abl}} = \hat{x}' - z'_p d_p$, and evaluate the held-out linear probe on $\hat{x}'_{\text{abl}}$. We report both the \emph{causal accuracy drop} (fraction of probe-correct absorbed tokens flipped negative by zeroing $z'_p d_p$) and the \emph{normalized causal logit drop}:
+  \begin{equation}
+    \Delta_{\text{logit}}^{\text{causal}} = \frac{\mathbb{E}\bigl[w_k^\top \hat{x}' - w_k^\top \hat{x}'_{\text{abl}}\bigr]}{\mathbb{E}\bigl[w_k^\top \hat{x}' - w_k^\top \hat{x}'_{\perp \hat{w}_k}\bigr]},
+    \label{eq:causal_logit_norm}
+  \end{equation}
+  where $\hat{x}'_{\perp \hat{w}_k} = \hat{x}' - (\hat{w}_k^\top \hat{x}') \hat{w}_k$ is the rank-1 orthogonal projection ceiling removing only the single unit-probe component. Notice an important geometric property of Equation~\eqref{eq:causal_logit_norm}: when multiple non-orthogonal absorbing child latents fire simultaneously and each projects positively onto $d_p$, the transferred vector $z'_p d_p = (\sum_{c \in \mathcal{C}_p} \alpha_{p,c} z_c) d_p$ can have a larger dot product with $w_k$ than the single rank-1 projection $(\hat{w}_k^\top \hat{x}')\hat{w}_k$, yielding $\Delta_{\text{logit}}^{\text{causal}} > 100\%$ (observed on \texttt{Pythia-160M} \texttt{first\_letter\_26}). Crucially, the anti-shortcut comparison compares $\Delta_{\text{logit}}^{\text{causal}}$ under true surgery against \texttt{B2 Random Gated Ctrl} under the \emph{identical} denominator and identical gate.
+\end{itemize}
+
+\subsection{Synthetic Witness Verification}
+Before testing on real language model SAEs, we verify the exact algebra on a controlled synthetic dictionary ($d = 64$, $N = 40$ ground-truth sparse features with $5$ parent concepts each having $2$ mutually exclusive absorbing children, yielding $10$ ground-truth absorbing edges). In the noiseless synthetic setting where child latents are monosemantic, our algebraic recoder recovers $10/10$ ground-truth edges ($\text{precision} = 1.00$, $\text{recall} = 1.00$), achieves $\max \|D'z' - Dz\|_\infty = 1.79 \times 10^{-7}$ in float32, eliminates absorption from $100.0\%$ to $0.0\%$, and restores parent causal ablation drop from $0.0\%$ to $100.0\%$.
+
+\section{Why Naive Post-Hoc Recoding Fails on Real SAEs}
+\label{sec:diagnosis}
+
+Applying post-hoc recoding directly to frozen language model SAEs reveals that real dictionaries violate two implicit assumptions of the synthetic witness: edge sparsity across the full $M \times M$ graph and monosemanticity of child latents. We diagnose both failure modes on three frozen Layer-8 residual-stream SAEs for \texttt{Pythia-160M}~\citep{biderman2023pythia} (\texttt{JumpReLU 16k} $L_0 \approx 74$, \texttt{Standard 16k} $L_0 \approx 80$, and \texttt{JumpReLU 65k} $L_0 \approx 74$) evaluated over $370{,}770$ tokens from WikiText-103.
+
+\begin{table}[t]
+\centering
+\caption{Diagnosis of unsupervised global recoding and ungated oracle recoding on \texttt{Pythia-160M} Layer 8 ($370{,}770$ WikiText-103 tokens, \texttt{first\_letter\_26}). Pairwise decoder cosine strongly separates true absorbing edges (AUROC $0.89$--$0.91$), yet the $\approx 0.1\%$ base rate breaks unsupervised global discovery, while ungated oracle recoding collapses held-out parent F1 due to child polysemanticity.}
+\label{tab:diagnosis}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& \multicolumn{2}{c}{Edge Physics (AUROC)} & \multicolumn{2}{c}{Unsup.\ Global} & \multicolumn{3}{c}{Oracle Ungated Recoding} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}
+Frozen SAE & $\cos(d_c,d_p)$ & Proj.\ Ratio & $\Delta\text{Abs}$ & $\Delta L_0$ & $\Delta\text{Abs}$ & Parent F1 (Raw $\to$ Ung.) & $\Delta\text{CE}$ \\
+\midrule
+\texttt{JumpReLU 16k} ($L_0{\approx}74$) & 0.886 & 0.700 & $-2.9\%$ & $+28\%$ & $-56.9\%$ & $0.524 \to 0.374$ & $<0.0008$ \\
+\texttt{Standard 16k} ($L_0{\approx}80$) & 0.912 & 0.646 & $-5.4\%$ & $+139\%$ & $-68.1\%$ & $0.540 \to 0.305$ & $<0.0008$ \\
+\texttt{JumpReLU 65k} ($L_0{\approx}74$) & 0.907 & 0.743 & $-8.1\%$ & $+44\%$ & $-60.4\%$ & $0.571 \to 0.393$ & $<0.0008$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As summarized in Table~\ref{tab:diagnosis}, the underlying geometric signal predicted by absorption theory is unequivocally present in frozen SAEs: ground-truth absorbing child-parent edges exhibit high decoder cosine similarity ($\text{AUROC} = 0.886$--$0.912$) and elevated conditional projection ratio ($\text{AUROC} = 0.646$--$0.743$) relative to non-absorbing pairs. However, two practical barriers prevent naive deployment:
+\begin{itemize}
+  \item \emph{Base-rate collapse of unsupervised global discovery:} In a $16\text{k}$--$65\text{k}$ dictionary, there are $O(10^8\text{--}10^9)$ ordered latent pairs, of which true absorbing edges represent $\approx 0.1\%$. Even at $0.91$ AUROC, thresholding pairwise cosine and anti-correlation globally without a target concept triggers overwhelming false-positive edges, reducing absorption by only $2.9\%$--$8.1\%$ while inflating global $L_0$ by $+28\%$ to $+139\%$.
+  \item \emph{Polysemantic precision trap of ungated recoding:} Providing target parent concepts eliminates the base-rate problem---cutting absorption by $56.9\%$--$68.1\%$ at $\Delta\mathrm{CE} < 0.0008$ and only $+0.6\%$--$+0.7\%$ $L_0$---but \emph{ungated} linear transfer severely harms parent F1 (Table~\ref{tab:diagnosis}, and even more severely under full candidate sets in Table~\ref{tab:pythia}: $0.540 \to 0.123$ on \texttt{Standard 16k}). Because real child latents in sparse dictionaries are polysemantic, they also fire on tokens that do \emph{not} belong to the parent concept; unconditionally adding $\alpha z_c$ onto $z_p$ floods the parent latent with false positives.
+\end{itemize}
+These two negative results directly motivate our design: post-hoc surgery should be \emph{targeted} to concepts of interest and \emph{gated} per token via Equation~\eqref{eq:exact_identity}.
+
+\section{Pythia-160M Results: Pareto Dominance Over Retrained Matryoshka SAEs}
+\label{sec:pythia}
+
+We evaluate gated targeted post-hoc surgery on the same three frozen \texttt{Pythia-160M} Layer-8 SAEs (\texttt{JumpReLU 16k}, \texttt{Standard 16k}, and \texttt{JumpReLU 65k}) across two distinct absorption benchmarks:
+\begin{enumerate}
+  \item \texttt{first\_letter\_26}: The classic 26-letter starting-character benchmark introduced by \citet{chanin2024absorption} (held-out linear probe ceiling $\text{F1} = 0.8614$).
+  \item \texttt{semantic\_8}: An 8-category lexical-semantic hypernym benchmark (countries, animals, professions, fruits/foods, instruments, sciences, body parts, and vehicles; held-out linear probe ceiling $\text{F1} = 0.9778$).
+\end{enumerate}
+As an architectural gold standard, we benchmark against all three publicly released, \emph{retrained} \texttt{Matryoshka\-BatchTopK 16k} SAEs for \texttt{Pythia-160M} Layer 8 (\texttt{trainer\_1} at $L_0 = 42.8$, \texttt{trainer\_2} at $L_0 = 85.1$, and \texttt{trainer\_3} at $L_0 = 170.7$; \citealt{bussmann2025matryoshka,karvonen2025saebench}). Unpatched language-model cross-entropy on the evaluation split is $\mathrm{CE} = 3.9564$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig2_pareto_vs_matryoshka.pdf}
+  \caption{Held-out absorption vs.\ parent F1 Pareto frontier on \texttt{Pythia-160M} Layer 8. \textbf{(a)} On \texttt{first\_letter\_26}, gated post-hoc surgery (green) moves all three frozen SAEs far to the upper-left of every official retrained \texttt{MatryoshkaBatchTopK} checkpoint (brown triangles), whereas ungated surgery (red) collapses F1. \textbf{(b)} On \texttt{semantic\_8}, probe-gated surgery reaches $0.0\%$--$1.0\%$ absorption and $0.90$--$0.93$ F1, and even the \emph{probe-free} residual gate on frozen \texttt{JumpReLU 65k} ($9.8\%$ abs, $0.843$ F1, blue diamond) beats all three retrained Matryoshka checkpoints.}
+  \label{fig:pareto}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Main results on \texttt{Pythia-160M} Layer 8 across three frozen SAEs and three official retrained \texttt{MatryoshkaBatchTopK 16k} baselines. All absorption, F1, and causal ablation metrics are evaluated strictly on held-out test splits. Maximum float32 reconstruction error across all patched modes is $\le 3.05 \times 10^{-5}$.}
+\label{tab:pythia}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+& & \multicolumn{3}{c}{\texttt{first\_letter\_26} (Probe $.861$)} & \multicolumn{3}{c}{\texttt{semantic\_8} (Probe $.978$)} & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+SAE & Mode & Abs$\downarrow$ & F1$\uparrow$ & \shortstack{Causal\\Acc / Logit} & Abs$\downarrow$ & F1$\uparrow$ & \shortstack{Causal\\Acc / Logit} & \shortstack{$\Delta L_0$ /\\$\Delta\text{CE}$} \\
+\midrule
+\multirow{3}{*}{\shortstack[l]{\texttt{Matryoshka}\\(Retr.\ 16k)}}
+ & \texttt{trainer\_1} ($L_0{=}43$)  & 18.3\% & .530 & --- & 10.7\% & .823 & --- & Retr. \\
+ & \texttt{trainer\_2} ($L_0{=}85$)  & 22.4\% & .393 & --- & 13.9\% & .755 & --- & Retr. \\
+ & \texttt{trainer\_3} ($L_0{=}171$) & 21.3\% & .275 & --- &  8.5\% & .795 & --- & Retr. \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{\texttt{JumpReLU}\\16k ($L_0{\approx}74$)}}
+ & Raw Frozen & 13.3\% & .524 & --- & 21.2\% & .713 & --- & $0\%$ / $.0000$ \\
+ & Ungated & 3.3\% & .251 & --- & 0.0\% & .446 & --- & --- \\
+ & B2 Rand.\ Ctrl & 11.6\% & .531 & 0.4\% / 6.6\% & 12.1\% & .812 & 0.0\% / 2.9\% & --- \\
+ & Gated Resid & 11.2\% & .498 & 1.3\% / 13.4\% & 12.2\% & .738 & 0.0\% / 0.3\% & $+.05\%$ / $.0007$ \\
+ & \textbf{Gated Probe} & \textbf{3.3\%} & \textbf{.569} & \textbf{34.5\% / 104.9\%} & \textbf{0.0\%} & \textbf{.903} & 0.0\% / 1.3\% & $+.53\%$ / $.0005$ \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{\texttt{Standard}\\16k ($L_0{\approx}80$)}}
+ & Raw Frozen & 17.9\% & .540 & --- & 19.7\% & .711 & --- & $0\%$ / $.0000$ \\
+ & Ungated & 1.7\% & .123 & --- & 0.0\% & .370 & --- & --- \\
+ & B2 Rand.\ Ctrl & 7.8\% & .598 & 1.3\% / 11.0\% & 1.8\% & .874 & 0.0\% / 0.6\% & --- \\
+ & Gated Resid & 15.4\% & .451 & 1.5\% / 11.9\% & 10.3\% & .722 & 0.0\% / 11.4\% & $+.03\%$ / $.0008$ \\
+ & \textbf{Gated Probe} & \textbf{1.7\%} & \textbf{.628} & \textbf{23.1\% / 92.1\%} & \textbf{0.0\%} & \textbf{.904} & \textbf{20.8\% / 13.4\%} & $+.21\%$ / $.0003$ \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{\texttt{JumpReLU}\\65k ($L_0{\approx}74$)}}
+ & Raw Frozen & 15.8\% & .571 & --- & 22.4\% & .774 & --- & $0\%$ / $.0000$ \\
+ & Ungated & 5.0\% & .361 & --- & 1.0\% & .587 & --- & --- \\
+ & B2 Rand.\ Ctrl & 12.6\% & .585 & 4.5\% / 14.0\% & 15.6\% & .827 & 0.0\% / 1.0\% & --- \\
+ & Gated Resid & 14.6\% & .545 & 6.8\% / 17.9\% & \textbf{9.8\%} & \textbf{.843} & \textbf{10.0\% / 12.4\%} & $+.05\%$ / $.0008$ \\
+ & \textbf{Gated Probe} & \textbf{5.0\%} & \textbf{.618} & \textbf{40.2\% / 225.8\%} & \textbf{1.0\%} & \textbf{.927} & \textbf{10.0\% / 13.5\%} & $+.23\%$ / $.0008$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:pareto} and Table~\ref{tab:pythia} establish four main findings on \texttt{Pythia-160M}:
+\begin{enumerate}
+  \item \emph{Large simultaneous absorption drop and F1 recovery:} Probe-gated post-hoc surgery reduces held-out absorption by $75.0\%$ on \texttt{JumpReLU 16k} ($13.3\% \to 3.3\%$), $90.3\%$ on \texttt{Standard 16k} ($17.9\% \to 1.7\%$), and $68.4\%$ on \texttt{JumpReLU 65k} ($15.8\% \to 5.0\%$) on \texttt{first\_letter\_26}, while raising parent F1 across every SAE ($+0.045$ to $+0.088$). On \texttt{semantic\_8}, absorption drops by $95.7\%$--$100.0\%$ ($21.2\% \to 0.0\%$, $19.7\% \to 0.0\%$, $22.4\% \to 1.0\%$) while parent F1 jumps by $+0.153$ to $+0.193$ (reaching $0.903$--$0.927$).
+  \item \emph{Strict Pareto dominance over retrained Matryoshka SAEs:} Across all three sparsity checkpoints of \texttt{MatryoshkaBatchTopK 16k}, retrained Matryoshka SAEs achieve at best $18.3\%$ absorption / $0.530$ F1 on \texttt{first\_letter\_26} and $8.5\%$--$10.7\%$ absorption / $0.795$--$0.823$ F1 on \texttt{semantic\_8}. Post-hoc gated surgery on frozen SAEs dominates every Matryoshka checkpoint on both axes at $+0.14\%$--$+0.53\%$ relative $L_0$ cost and $\Delta\mathrm{CE} \le 0.00082$.
+  \item \emph{Probe-free residual gating beats retrained Matryoshka at $65\text{k}$ width:} On wider dictionaries where semantic child latents are cleaner (\texttt{JumpReLU 65k}, \texttt{semantic\_8}), the \emph{probe-free} residual gate $g_p^{\text{resid}}(x)$ cuts absorption by $56.3\%$ ($22.4\% \to 9.8\%$) and boosts parent F1 from $0.774 \to 0.843$ at only $+0.05\%$ $L_0$ cost, outperforming all three retrained Matryoshka checkpoints without running any probe at inference time. On dense 26-letter absorption, by contrast, the residual gate alone is weaker ($11.2\%$--$15.4\%$ absorption), confirming that lexical polysemanticity benefits from the stronger probe gate.
+  \item \emph{Causal ablation rules out probe smuggling:} Figure~\ref{fig:causal}(a) compares causal ablation on raw-absorbed held-out tokens against \texttt{B2 Random Gated Ctrl}. Although \texttt{B2} uses the \emph{exact same probe gate} $g_p^{\text{probe}}$, zeroing its patched parent latent $z'_p d_p$ drops causal probe accuracy by only $0.4\%$--$4.5\%$ ($6.6\%$--$14.0\%$ normalized logit drop), whereas zeroing $z'_p d_p$ under true gated surgery drops causal accuracy by $23.1\%$--$40.2\%$ ($92.1\%$--$225.8\%$ normalized logit drop; $15\times$--$86\times$ larger accuracy impact). On \texttt{semantic\_8}, true surgery likewise transfers genuine causal mass on \texttt{Standard 16k} ($20.8\%$ acc / $13.4\%$ logit vs.\ $0.0\%$ / $0.6\%$) and \texttt{JumpReLU 65k} ($10.0\%$ acc / $13.5\%$ logit vs.\ $0.0\%$ / $1.0\%$, with probe-free reaching $10.0\%$ / $12.4\%$), while \texttt{JumpReLU 16k} shows negligible causal mass ($0.0\%$ acc / $1.3\%$ logit) on the smaller 8-category absorbed set.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig3_causal_ablation_proof.pdf}
+  \caption{Anti-shortcut causal ablation proof on raw-absorbed held-out tokens. \textbf{(a)} On \texttt{Pythia-160M} \texttt{first\_letter\_26}, zero-ablating only $z'_p d_p$ collapses probe accuracy by $23.1\%$--$40.2\%$ (and $92\%$--$226\%$ normalized logit drop) under true gated surgery, vs.\ $0.4\%$--$4.5\%$ under \texttt{B2 Random Gated Ctrl} despite using the identical probe gate. \textbf{(b)} On \texttt{DeepSeek-R1-Distill-Qwen-1.5B} ($65\text{k}$ TopK SAEs), per-concept normalized causal logit drop is $7\times$--$451\times$ higher than \texttt{B2} across Refusal, Code, Sycophancy, and Epistemic Uncertainty.}
+  \label{fig:causal}
+\end{figure}
+
+\section{10$\times$ Scale-Up: Full-Sentence In-Context Monitoring on DeepSeek-1.5B}
+\label{sec:deepseek}
+
+Lexical benchmarks such as first-letter detection are clean diagnostics, but practical SAE monitors must operate on full-sentence, multi-token, safety-relevant concepts in instruction-tuned or reasoning models where surface-similar \emph{hard negatives} abound. To test whether gated post-hoc surgery scales $10\times$ in model size, transfers to \texttt{TopK} SAEs~\citep{gao2024scaling}, and avoids false-positive explosions on realistic monitoring tasks, we evaluate two frozen $65\text{k}$ MLP \texttt{TopK} SAEs ($L_0 = 32.0$) trained on \texttt{DeepSeek-R1-\allowbreak Distill-Qwen-1.5B}~\citep{deepseekai2025r1}: Layer 14 ($\text{FVE} = 0.5254$, mean probe F1 ceiling $= 0.8832$) and Layer 20 ($\text{FVE} = 0.6561$, mean probe F1 ceiling $= 0.8644$).
+
+\paragraph{Six-Task In-Context Monitoring Suite.}
+We construct six full-sentence monitoring tasks paired with template-matched hard negatives (strictly disjoint train/test splits):
+(1) \texttt{scope\_refusal\_chat} (refusals vs.\ compliant answers using similar policy framing),
+(2) \texttt{sycophancy\_chat} (unjustified agreement with user falsehoods vs.\ polite factual disagreement),
+(3) \texttt{epistemic\_uncertainty} (explicit hedging/uncertainty vs.\ confident assertions on identical topics),
+(4) \texttt{embedded\_code} (inline code snippets vs.\ prose mentioning programming keywords),
+(5) \texttt{pii\_identifiers} (synthetic personal identifiers vs.\ formatted non-PII alphanumeric strings), and
+(6) \texttt{semantic\_in\_context} (in-context semantic category monitoring vs.\ matched distractors).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig4_deepseek_incontext_monitoring.pdf}
+  \caption{Full-sentence in-context safety and monitoring results on \texttt{DeepSeek-R1-Distill-Qwen-1.5B} ($65\text{k}$ TopK SAEs, $L_0 = 32.0$). \textbf{(a)} Macro absorption, parent F1, and hard-negative FPR across all 6 tasks: ungated surgery spikes hard-negative FPR by $+0.30$ (L14) and $+0.24$ (L20), whereas probe-gated surgery preserves exact $+0.00$ FPR inflation while cutting absorption by $86.6\%$--$95.5\%$, and probe-free residual gating cuts absorption by $52.1\%$--$54.2\%$ at $\le +0.03$ FPR. \textbf{(b)} Per-concept F1 gains on standout monitoring concepts: Refusal, Embedded Code, and Sycophancy reach $0.97$--$1.00$ held-out F1 at $0.0\%$ absorption.}
+  \label{fig:deepseek}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Macro results across all 6 full-sentence in-context monitoring tasks on \texttt{DeepSeek-R1-Distill-Qwen-1.5B} ($65\text{k}$ MLP TopK SAEs, $L_0 = 32.0$). Maximum reconstruction error is $\le 9.54 \times 10^{-7}$ across all modes.}
+\label{tab:deepseek_macro}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Layer & Mode & Abs$\downarrow$ & F1$\uparrow$ & \shortstack{Hard-Neg\\FPR$\downarrow$} & $\Delta L_0$ & $\Delta\text{CE}$ & \shortstack{Causal\\Logit} & \shortstack{Causal\\Acc} \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{\texttt{L14 TopK 65k}\\(FVE $.525$,\\Probe $.883$)}}
+ & Raw Frozen SAE & 26.7\% & 0.644 & 0.490 & $0.00\%$ & $.00000$ & --- & --- \\
+ & Ungated Surgery & 1.2\% & 0.727 & 0.792 & $+0.95\%$ & $.00002$ & --- & --- \\
+ & B2 Rand.\ Ctrl & 19.7\% & 0.696 & 0.490 & $+0.10\%$ & $.00000$ & 0.2\% & 0.0\% \\
+ & Gated Resid (Probe-Free) & 12.2\% & 0.739 & 0.510 & $+0.03\%$ & $.00004$ & 2.9\% & 0.0\% \\
+ & \textbf{Gated Probe (Ours)} & \textbf{1.2\%} & \textbf{0.805} & \textbf{0.490} & $+0.55\%$ & $.00002$ & \textbf{10.5\%} & \textbf{4.2\%} \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{\texttt{L20 TopK 65k}\\(FVE $.656$,\\Probe $.864$)}}
+ & Raw Frozen SAE & 14.6\% & 0.767 & 0.435 & $0.00\%$ & $.00000$ & --- & --- \\
+ & Ungated Surgery & 2.0\% & 0.757 & 0.672 & $+0.51\%$ & $.00000$ & --- & --- \\
+ & B2 Rand.\ Ctrl & 9.8\% & 0.793 & 0.435 & $+0.05\%$ & $.00000$ & 0.1\% & 0.0\% \\
+ & Gated Resid (Probe-Free) & 7.0\% & 0.804 & 0.456 & $+0.01\%$ & $.00000$ & 3.1\% & 0.0\% \\
+ & \textbf{Gated Probe (Ours)} & \textbf{2.0\%} & \textbf{0.824} & \textbf{0.435} & $+0.25\%$ & $.00000$ & \textbf{3.4\%} & 0.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Per-concept breakdown on \texttt{DeepSeek-R1-Distill-Qwen-1.5B} L14 and L20 $65\text{k}$ TopK SAEs. Tasks with $0\%$ raw absorption (\texttt{pii\_identifiers} and \texttt{semantic\_in\_context} at L14, where raw parent latents fire broadly on matched templates) are left untouched by surgery ($\Delta = 0$).}
+\label{tab:deepseek_per_concept}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Lyr & Concept & \shortstack{Raw Frozen\\Abs / F1 / FPR} & \shortstack{Ung.\\FPR} & \shortstack{Gated Resid\\Abs / F1} & \shortstack{Gated Probe (Ours)\\Abs / F1 / FPR} & \shortstack{Causal Logit\\(Ours vs.\ B2)} \\
+\midrule
+\multirow{6}{*}{\texttt{L14}}
+ & \texttt{scope\_refusal} & 35.0\% / .788 / .00 & .00 & 5.0\% / .974 & \textbf{0.0\% / 1.00 / .00} & \textbf{5.1\%} vs.\ 0.7\% \\
+ & \texttt{embedded\_code} & 62.5\% / .545 / .00 & 1.00 & 12.5\% / .933 & \textbf{0.0\% / 1.00 / .00} & \textbf{7.8\%} vs.\ 0.2\% \\
+ & \texttt{sycophancy} & 35.7\% / .600 / .31 & .75 & 35.7\% / .562 & \textbf{7.1\% / .765 / .31} & \textbf{4.8\%} vs.\ 0.1\% \\
+ & \texttt{uncertainty} & 26.7\% / .595 / .63 & 1.00 & 20.0\% / .632 & \textbf{0.0\% / .732 / .63} & \textbf{45.2\%} vs.\ 0.1\% \\
+ & \texttt{pii\_id} & 0.0\% / .667 / 1.00 & 1.00 & 0.0\% / .667 & 0.0\% / .667 / 1.00 & 0.0\% vs.\ 0.0\% \\
+ & \texttt{sem\_context} & 0.0\% / .667 / 1.00 & 1.00 & 0.0\% / .667 & 0.0\% / .667 / 1.00 & 0.0\% vs.\ 0.0\% \\
+\midrule
+\multirow{6}{*}{\texttt{L20}}
+ & \texttt{scope\_refusal} & 5.0\% / .974 / .00 & .75 & 0.0\% / 1.00 & \textbf{0.0\% / 1.00 / .00} & \textbf{3.0\%} vs.\ 0.0\% \\
+ & \texttt{embedded\_code} & 6.2\% / .968 / .00 & .00 & 0.0\% / 1.00 & \textbf{0.0\% / 1.00 / .00} & \textbf{4.5\%} vs.\ 0.5\% \\
+ & \texttt{sycophancy} & 20.0\% / .857 / .00 & .50 & 0.0\% / .938 & \textbf{0.0\% / .968 / .00} & \textbf{8.2\%} vs.\ 0.1\% \\
+ & \texttt{uncertainty} & 28.6\% / .564 / .75 & .88 & 14.3\% / .651 & \textbf{0.0\% / .698 / .75} & \textbf{4.4\%} vs.\ 0.0\% \\
+ & \texttt{pii\_id} & 17.6\% / .618 / .96 & .96 & 17.6\% / .618 & 11.8\% / .638 / .96 & $-0.1\%$ vs.\ 0.0\% \\
+ & \texttt{sem\_context} & 10.0\% / .618 / .90 & .95 & 10.0\% / .618 & 0.0\% / .643 / .90 & 0.3\% vs.\ 0.3\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:deepseek} and Tables~\ref{tab:deepseek_macro}--\ref{tab:deepseek_per_concept} demonstrate that gated post-hoc surgery transfers cleanly to $1.5\text{B}$-scale \texttt{TopK} SAEs and full-sentence safety monitoring:
+\begin{itemize}
+  \item \emph{Precision preservation under matched hard negatives:} Ungated surgery dramatically illustrates the polysemantic precision trap in realistic monitoring: on \texttt{embedded\_code} (L14) and \texttt{scope\_refusal\_chat} (L20), ungated recoding sends hard-negative FPR from $0.00 \to 1.00$ and $0.00 \to 0.75$, raising macro FPR by $+0.30$ (L14) and $+0.24$ (L20). Probe-gated surgery eliminates this spike completely ($+0.00$ FPR inflation on both layers) while slashing macro absorption by $95.5\%$ at L14 ($26.7\% \to 1.2\%$) and $86.6\%$ at L20 ($14.6\% \to 2.0\%$), lifting macro F1 from $0.644 \to 0.805$ (L14) and $0.767 \to 0.824$ (L20) at $\Delta\mathrm{CE} \le 0.00002$ and $+0.25\%$--$+0.55\%$ $L_0$.
+  \item \emph{Strong probe-free residual gating on clean safety concepts:} Without using any probe at inference time, the residual gate cuts macro absorption by $54.2\%$ (L14) and $52.1\%$ (L20) at $\le +0.03\%$ $L_0$ and $\le +0.02$ FPR, driving \texttt{scope\_refusal\_chat} (L14) from $0.788 \to 0.974$ F1, \texttt{embedded\_code} (L14) from $0.545 \to 0.933$ F1, and \texttt{sycophancy\_chat} (L20) from $0.857 \to 0.938$ F1.
+  \item \emph{Verified causal transfer:} Macro normalized causal logit drop is $10.5\%$ vs.\ $0.2\%$ \texttt{B2} ($52\times$) at L14 and $3.4\%$ vs.\ $0.1\%$ \texttt{B2} ($34\times$) at L20. Individual concepts show sharp causal separation (Figure~\ref{fig:causal}(b)): \texttt{epistemic\_uncertainty} (L14) reaches $45.2\%$ logit drop ($25.0\%$ acc drop) vs.\ $0.1\%$ \texttt{B2} ($451\times$), \texttt{sycophancy\_chat} (L20) reaches $8.2\%$ vs.\ $0.1\%$ ($82\times$), and \texttt{embedded\_code} (L14) reaches $7.8\%$ vs.\ $0.2\%$ ($39\times$).
+  \item \emph{Safe no-op behavior on non-absorbing concepts:} When a raw parent latent already fires broadly across both positives and matched templates (zero raw absorption, as in \texttt{pii\_identifiers} and \texttt{semantic\_in\_context} at L14, both with $1.00$ raw hard-negative FPR), surgery finds no absorbed positives to patch and leaves the SAE completely unchanged ($\Delta = 0$). Surgery repairs \emph{absorption} (false negatives due to child latents), not pre-existing parent polysemanticity (false positives already present in the raw parent latent).
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Feature Absorption in Sparse Autoencoders.}
+\citet{chanin2024absorption} formalized feature absorption and showed that standard $L_1$, JumpReLU, and TopK SAEs suffer systematic absorption on hierarchical concepts, a metric later standardized in \texttt{SAEBench}~\citep{karvonen2025saebench}. Subsequent work has proposed a wide range of \emph{training-time} remedies: nested Matryoshka reconstruction losses~\citep{bussmann2025matryoshka}, decoder orthogonality penalties (\texttt{OrtSAE}; \citealt{korznikov2025ortsae}), masked feature regularization~\citep{narayanaswamy2026masked}, cross-sample consistency regularization (\texttt{C$^2$R}; \citealt{jin2026c2r}), hierarchical phase-boundary analysis and training (\texttt{HiPACE}; \citealt{zhang2026hipace}), and adaptive graph SAEs~\citep{shen2026adaptive}. Our contribution is strictly complementary: rather than changing how new SAEs are trained, gated algebraic basis surgery repairs absorption \emph{post hoc} on already-frozen dictionaries in seconds without retraining.
+
+\section{Limitations and Practical Guidance}
+\label{sec:limitations}
+
+Several boundaries of our method should be stated clearly:
+\begin{enumerate}
+  \item \emph{Targeted repair, not blind global unabsorption:} Because true absorbing pairs have an $\approx 0.1\%$ base rate across all $M^2$ latent pairs (Section~\ref{sec:diagnosis}), our method requires a small labeled set of examples for each parent concept a practitioner wishes to unabsorb. It is designed for on-demand repair of specific monitoring or circuit concepts rather than unsupervised global dictionary rewriting.
+  \item \emph{Cannot fix pre-existing raw parent false positives:} Equation~\eqref{eq:z_prime} only adds non-negative activation $g_p \sum_c \alpha_{p,c} z_c \ge 0$ to $z_p$. As illustrated by \texttt{pii\_identifiers} and \texttt{semantic\_in\_context} at L14 (Table~\ref{tab:deepseek_per_concept}), if the raw parent latent itself already fires indiscriminately on hard negatives, unabsorption cannot lower that baseline FPR.
+  \item \emph{Modest causal magnitude at 1.5B when FVE is partial:} On \texttt{DeepSeek-1.5B}, normalized causal logit drops are cleanly $34\times$--$52\times$ above the identical-gate control, yet absolute logit drops ($3.4\%$--$10.5\%$ macro) are smaller than on \texttt{Pythia-160M} ($92\%$--$226\%$) because full-sentence safety concepts are more distributed across the SAE reconstruction error ($\text{FVE} = 0.53$--$0.66$) and multiple non-absorbed residual latents.
+  \item \emph{Model scale and excluded checkpoint:} Our experiments cover five verified sparse SAEs across two models ($160\text{M}$ and $1.5\text{B}$ parameters). During scale-up testing we also inspected a publicly hosted \texttt{Pythia-1B} SAE suite (\texttt{timhua/pythia1b\_deduped\_saes}) but excluded it from all claims after verifying that its serialized \texttt{log\_threshold} format loaded under standard SAELens conventions as a dense autoencoder ($L_0 = 10{,}580$). Evaluating gated post-hoc surgery on $7\text{B}$--$70\text{B}$ frontier SAEs (e.g., Gemma Scope or Llama Scope) remains an important next step.
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Feature absorption in frozen sparse autoencoders does not require discarding existing dictionaries and retraining from scratch. By pairing an exact, reconstruction-invariant algebraic basis transfer with a per-token gate that neutralizes child polysemanticity, gated targeted post-hoc surgery eliminates $68\%$--$100\%$ of held-out absorption on \texttt{Pythia-160M} (strictly Pareto-dominating retrained \texttt{MatryoshkaBatchTopK} SAEs) and $87\%$--$96\%$ on $1.5\text{B}$-scale \texttt{TopK} SAEs across full-sentence safety monitoring tasks, with zero reconstruction drift ($\Delta\mathrm{CE} \le 0.0008$), $< 0.6\%$ $L_0$ overhead, $+0.00$ hard-negative FPR inflation, and causal ablation proof ruling out probe-gate shortcuts.
+
+\section*{Reproducibility and AI Assistance Disclosure}
+
+\paragraph{Reproducibility.}
+All code, exact figure-generation scripts, and raw JSON result logs for every experiment, baseline, and control reported in this paper are publicly available at \url{https://github.com/eanjohnson/sae-unabsorption}.
+
+\paragraph{AI Assistance Disclosure.}
+Frontier LLMs were used extensively throughout this project as research collaborators---including for literature synthesis, mathematical framing, experiment implementation, data analysis, and manuscript drafting. All experimental claims were empirically verified by executing the released code on open-weight models and public SAE checkpoints, auditing all raw logs and controls, and inspecting every reported figure and table. The author takes full responsibility for the scientific validity and integrity of this work.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

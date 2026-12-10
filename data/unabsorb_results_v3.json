@@ -1,0 +1,623 @@
+{
+  "model": "EleutherAI/pythia-160m-deduped",
+  "layer": 8,
+  "unpatched_ce": 3.993137,
+  "discovery_tokens": 370770,
+  "b5_linear_probe_macro_f1": 0.8614,
+  "matryoshka_pareto": [
+    {
+      "name": "Matryoshka_16k_trainer_1",
+      "fve": 0.9182,
+      "l0": 42.741,
+      "ce_loss": 4.316013,
+      "absorption_rate": 0.183,
+      "parent_f1": 0.5304
+    },
+    {
+      "name": "Matryoshka_16k_trainer_2",
+      "fve": 0.9363,
+      "l0": 85.335,
+      "ce_loss": 4.223039,
+      "absorption_rate": 0.2236,
+      "parent_f1": 0.3928
+    },
+    {
+      "name": "Matryoshka_16k_trainer_3",
+      "fve": 0.957,
+      "l0": 170.32,
+      "ce_loss": 4.122386,
+      "absorption_rate": 0.2129,
+      "parent_f1": 0.2753
+    }
+  ],
+  "experiments": {
+    "JumpReLU_16k_L0_74": {
+      "fve": 0.9369,
+      "auroc_audit": {
+        "n_gt_alive_in_wikitext": 123,
+        "n_gt_total": 123,
+        "pos_mean_proj_ratio": 0.3142,
+        "neg_mean_proj_ratio": 0.0779,
+        "pos_mean_cos": 0.0928,
+        "neg_mean_cos": 0.0035,
+        "auroc_proj_ratio": 0.7004,
+        "auroc_cos": 0.8862,
+        "auroc_neg_ed": 0.1397,
+        "auroc_combo": 0.8242
+      },
+      "b1_raw": {
+        "l0": 81.455,
+        "ce_loss": 4.237582,
+        "absorption_rate": 0.1326,
+        "parent_f1": 0.524,
+        "parent_f1_over_probe": 0.6083,
+        "n_gt_edges": 429
+      },
+      "ours_pareto": {
+        "conservative": {
+          "stats": {
+            "n_edges": 2261,
+            "n_children": 1369,
+            "min_proj_ratio": 0.75,
+            "min_silent_rate": 0.85
+          },
+          "l0": 86.138,
+          "l0_inflation_pct": 5.75,
+          "delta_ce": 0.001471,
+          "max_recon_diff": 9.1552734375e-05,
+          "absorption_rate": 0.1361,
+          "relative_absorption_drop_pct": -2.64,
+          "parent_f1": 0.5199,
+          "parent_f1_over_probe": 0.6036,
+          "edge_precision_26": 0.0,
+          "edge_recall_26": 0.0,
+          "tp_letter_edges": 0,
+          "n_pred_letter_edges": 4,
+          "causal_ablation": {
+            "n_absorbed_tokens_tested": 227,
+            "raw_ablation_frac_of_probe_ceiling": 0.0,
+            "recoded_ablation_frac_of_probe_ceiling": 0.0,
+            "raw_logit_drop_frac": 0.0,
+            "recoded_logit_drop_frac": 0.0
+          },
+          "revived_word_examples": []
+        },
+        "balanced": {
+          "stats": {
+            "n_edges": 6430,
+            "n_children": 3159,
+            "min_proj_ratio": 0.6,
+            "min_silent_rate": 0.75
+          },
+          "l0": 104.537,
+          "l0_inflation_pct": 28.34,
+          "delta_ce": 0.001471,
+          "max_recon_diff": 9.1552734375e-05,
+          "absorption_rate": 0.1361,
+          "relative_absorption_drop_pct": -2.64,
+          "parent_f1": 0.5101,
+          "parent_f1_over_probe": 0.5922,
+          "edge_precision_26": 0.0,
+          "edge_recall_26": 0.0,
+          "tp_letter_edges": 0,
+          "n_pred_letter_edges": 14,
+          "causal_ablation": {
+            "n_absorbed_tokens_tested": 227,
+            "raw_ablation_frac_of_probe_ceiling": 0.0,
+            "recoded_ablation_frac_of_probe_ceiling": 0.0,
+            "raw_logit_drop_frac": 0.0,
+            "recoded_logit_drop_frac": 0.0
+          },
+          "revived_word_examples": [
+            {
+              "letter": "O",
+              "parent_latent": 13934,
+              "n_revived_words": 2,
+              "sample_words": [
+                "omin",
+                "outputs"
+              ]
+            }
+          ]
+        },
+        "high_recall": {
+          "stats": {
+            "n_edges": 13710,
+            "n_children": 5588,
+            "min_proj_ratio": 0.48,
+            "min_silent_rate": 0.6
+          },
+          "l0": 194.842,
+          "l0_inflation_pct": 139.2,
+          "delta_ce": 0.000327,
+          "max_recon_diff": 9.1552734375e-05,
+          "absorption_rate": 0.1288,
+          "relative_absorption_drop_pct": 2.87,
+          "parent_f1": 0.3875,
+          "parent_f1_over_probe": 0.4499,
+          "edge_precision_26": 0.0317,
+          "edge_recall_26": 0.0093,
+          "tp_letter_edges": 4,
+          "n_pred_letter_edges": 126,
+          "causal_ablation": {
+            "n_absorbed_tokens_tested": 227,
+            "raw_ablation_frac_of_probe_ceiling": 0.0,
+            "recoded_ablation_frac_of_probe_ceiling": 0.0,
+            "raw_logit_drop_frac": 0.0,
+            "recoded_logit_drop_frac": 0.0157
+          },
+          "revived_word_examples": [
+            {
+              "letter": "W",
+              "parent_latent": 3823,
+              "n_revived_words": 5,
+              "sample_words": [
+                "wasn",
+                "webpage",
+                "Who",
+                "whichever",
+                "Where"
+              ]
+            },
+            {
+              "letter": "O",
+              "parent_latent": 13934,
+              "n_revived_words": 2,
+              "sample_words": [
+                "omin",
+                "outputs"
+              ]
+            },
+            {
+              "letter": "P",
+              "parent_latent": 13418,
+              "n_revived_words": 2,
+              "sample_words": [
+                "preced",
+                "publ"
+              ]
+            },
+            {
+              "letter": "Q",
+              "parent_latent": 2748,
+              "n_revived_words": 2,
+              "sample_words": [
+                "quantify",
+                "quantified"
+              ]
+            },
+            {
+              "letter": "G",
+              "parent_latent": 16304,
+              "n_revived_words": 1,
+              "sample_words": [
+                "gasped"
+              ]
+            },
+            {
+              "letter": "H",
+              "parent_latent": 13428,
+              "n_revived_words": 1,
+              "sample_words": [
+                "Have"
+              ]
+            }
+          ]
+        }
+      },
+      "b2_random_control": {
+        "n_edges": 6393,
+        "absorption_rate": 0.1281,
+        "relative_absorption_drop_pct": 3.39,
+        "parent_f1": 0.4778
+      },
+      "b3_supervised_oracle": {
+        "n_edges": 281,
+        "l0": 82.017,
+        "delta_ce": 0.000817,
+        "absorption_rate": 0.0572,
+        "relative_absorption_drop_pct": 56.86,
+        "parent_f1": 0.3735,
+        "causal_ablation": {
+          "n_absorbed_tokens_tested": 227,
+          "raw_ablation_frac_of_probe_ceiling": 0.0,
+          "recoded_ablation_frac_of_probe_ceiling": 0.2148,
+          "raw_logit_drop_frac": 0.0,
+          "recoded_logit_drop_frac": 0.8013
+        }
+      }
+    },
+    "Standard_16k_L0_80": {
+      "fve": 0.957,
+      "auroc_audit": {
+        "n_gt_alive_in_wikitext": 154,
+        "n_gt_total": 154,
+        "pos_mean_proj_ratio": 0.3067,
+        "neg_mean_proj_ratio": 0.3528,
+        "pos_mean_cos": 0.1458,
+        "neg_mean_cos": 0.008,
+        "auroc_proj_ratio": 0.6461,
+        "auroc_cos": 0.9115,
+        "auroc_neg_ed": 0.0943,
+        "auroc_combo": 0.7472
+      },
+      "b1_raw": {
+        "l0": 536.7,
+        "ce_loss": 4.173039,
+        "absorption_rate": 0.1786,
+        "parent_f1": 0.5399,
+        "parent_f1_over_probe": 0.6268,
+        "n_gt_edges": 543
+      },
+      "ours_pareto": {
+        "conservative": {
+          "stats": {
+            "n_edges": 5843,
+            "n_children": 2573,
+            "min_proj_ratio": 0.75,
+            "min_silent_rate": 0.85
+          },
+          "l0": 596.344,
+          "l0_inflation_pct": 11.11,
+          "delta_ce": 0.00049,
+          "max_recon_diff": 6.103515625e-05,
+          "absorption_rate": 0.1811,
+          "relative_absorption_drop_pct": -1.4,
+          "parent_f1": 0.5399,
+          "parent_f1_over_probe": 0.6268,
+          "edge_precision_26": 0.0,
+          "edge_recall_26": 0.0,
+          "tp_letter_edges": 0,
+          "n_pred_letter_edges": 0,
+          "causal_ablation": {
+            "n_absorbed_tokens_tested": 402,
+            "raw_ablation_frac_of_probe_ceiling": 0.0,
+            "recoded_ablation_frac_of_probe_ceiling": 0.0,
+            "raw_logit_drop_frac": 0.0,
+            "recoded_logit_drop_frac": 0.0
+          },
+          "revived_word_examples": []
+        },
+        "balanced": {
+          "stats": {
+            "n_edges": 9346,
+            "n_children": 3856,
+            "min_proj_ratio": 0.6,
+            "min_silent_rate": 0.75
+          },
+          "l0": 660.95,
+          "l0_inflation_pct": 23.15,
+          "delta_ce": 0.000817,
+          "max_recon_diff": 6.103515625e-05,
+          "absorption_rate": 0.1768,
+          "relative_absorption_drop_pct": 1.01,
+          "parent_f1": 0.5173,
+          "parent_f1_over_probe": 0.6005,
+          "edge_precision_26": 0.0,
+          "edge_recall_26": 0.0,
+          "tp_letter_edges": 0,
+          "n_pred_letter_edges": 4,
+          "causal_ablation": {
+            "n_absorbed_tokens_tested": 402,
+            "raw_ablation_frac_of_probe_ceiling": 0.0,
+            "recoded_ablation_frac_of_probe_ceiling": 0.0,
+            "raw_logit_drop_frac": 0.0,
+            "recoded_logit_drop_frac": 0.0006
+          },
+          "revived_word_examples": [
+            {
+              "letter": "K",
+              "parent_latent": 13931,
+              "n_revived_words": 5,
+              "sample_words": [
+                "kilomet",
+                "Killing",
+                "knight",
+                "knives",
+                "Kennedy"
+              ]
+            },
+            {
+              "letter": "Q",
+              "parent_latent": 4154,
+              "n_revived_words": 2,
+              "sample_words": [
+                "Qing",
+                "qual"
+              ]
+            }
+          ]
+        },
+        "high_recall": {
+          "stats": {
+            "n_edges": 11810,
+            "n_children": 4830,
+            "min_proj_ratio": 0.48,
+            "min_silent_rate": 0.6
+          },
+          "l0": 697.263,
+          "l0_inflation_pct": 29.92,
+          "delta_ce": 0.00098,
+          "max_recon_diff": 6.103515625e-05,
+          "absorption_rate": 0.1642,
+          "relative_absorption_drop_pct": 8.06,
+          "parent_f1": 0.4916,
+          "parent_f1_over_probe": 0.5707,
+          "edge_precision_26": 0.0909,
+          "edge_recall_26": 0.0037,
+          "tp_letter_edges": 2,
+          "n_pred_letter_edges": 22,
+          "causal_ablation": {
+            "n_absorbed_tokens_tested": 402,
+            "raw_ablation_frac_of_probe_ceiling": 0.0,
+            "recoded_ablation_frac_of_probe_ceiling": 0.0046,
+            "raw_logit_drop_frac": 0.0,
+            "recoded_logit_drop_frac": 0.0153
+          },
+          "revived_word_examples": [
+            {
+              "letter": "K",
+              "parent_latent": 13931,
+              "n_revived_words": 29,
+              "sample_words": [
+                "keine",
+                "kisses",
+                "knowing",
+                "kidding",
+                "kinematic"
+              ]
+            },
+            {
+              "letter": "A",
+              "parent_latent": 15127,
+              "n_revived_words": 3,
+              "sample_words": [
+                "appearance",
+                "articulated",
+                "adopt"
+              ]
+            },
+            {
+              "letter": "Q",
+              "parent_latent": 4154,
+              "n_revived_words": 2,
+              "sample_words": [
+                "Qing",
+                "qual"
+              ]
+            },
+            {
+              "letter": "R",
+              "parent_latent": 4631,
+              "n_revived_words": 2,
+              "sample_words": [
+                "recre",
+                "repr"
+              ]
+            },
+            {
+              "letter": "I",
+              "parent_latent": 1445,
+              "n_revived_words": 1,
+              "sample_words": [
+                "imagery"
+              ]
+            },
+            {
+              "letter": "L",
+              "parent_latent": 1157,
+              "n_revived_words": 1,
+              "sample_words": [
+                "loro"
+              ]
+            }
+          ]
+        }
+      },
+      "b2_random_control": {
+        "n_edges": 8936,
+        "absorption_rate": 0.1742,
+        "relative_absorption_drop_pct": 2.46,
+        "parent_f1": 0.5008
+      },
+      "b3_supervised_oracle": {
+        "n_edges": 352,
+        "l0": 539.858,
+        "delta_ce": 0.000653,
+        "absorption_rate": 0.0569,
+        "relative_absorption_drop_pct": 68.14,
+        "parent_f1": 0.2411,
+        "causal_ablation": {
+          "n_absorbed_tokens_tested": 402,
+          "raw_ablation_frac_of_probe_ceiling": 0.0,
+          "recoded_ablation_frac_of_probe_ceiling": 0.1465,
+          "raw_logit_drop_frac": 0.0,
+          "recoded_logit_drop_frac": 0.6847
+        }
+      }
+    },
+    "JumpReLU_65k_L0_74": {
+      "fve": 0.9422,
+      "auroc_audit": {
+        "n_gt_alive_in_wikitext": 191,
+        "n_gt_total": 193,
+        "pos_mean_proj_ratio": 0.3395,
+        "neg_mean_proj_ratio": 0.0533,
+        "pos_mean_cos": 0.1144,
+        "neg_mean_cos": 0.0005,
+        "auroc_proj_ratio": 0.7425,
+        "auroc_cos": 0.9072,
+        "auroc_neg_ed": 0.1202,
+        "auroc_combo": 0.8459
+      },
+      "b1_raw": {
+        "l0": 84.667,
+        "ce_loss": 4.199183,
+        "absorption_rate": 0.1582,
+        "parent_f1": 0.5711,
+        "parent_f1_over_probe": 0.663,
+        "n_gt_edges": 690
+      },
+      "ours_pareto": {
+        "conservative": {
+          "stats": {
+            "n_edges": 6070,
+            "n_children": 3307,
+            "min_proj_ratio": 0.75,
+            "min_silent_rate": 0.85
+          },
+          "l0": 91.291,
+          "l0_inflation_pct": 7.82,
+          "delta_ce": 0.001634,
+          "max_recon_diff": 6.103515625e-05,
+          "absorption_rate": 0.1569,
+          "relative_absorption_drop_pct": 0.82,
+          "parent_f1": 0.5685,
+          "parent_f1_over_probe": 0.66,
+          "edge_precision_26": 0.0,
+          "edge_recall_26": 0.0,
+          "tp_letter_edges": 0,
+          "n_pred_letter_edges": 5,
+          "causal_ablation": {
+            "n_absorbed_tokens_tested": 292,
+            "raw_ablation_frac_of_probe_ceiling": 0.0,
+            "recoded_ablation_frac_of_probe_ceiling": 0.0,
+            "raw_logit_drop_frac": 0.0,
+            "recoded_logit_drop_frac": -0.0
+          },
+          "revived_word_examples": []
+        },
+        "balanced": {
+          "stats": {
+            "n_edges": 11431,
+            "n_children": 5462,
+            "min_proj_ratio": 0.6,
+            "min_silent_rate": 0.75
+          },
+          "l0": 104.997,
+          "l0_inflation_pct": 24.01,
+          "delta_ce": 0.000327,
+          "max_recon_diff": 6.103515625e-05,
+          "absorption_rate": 0.1563,
+          "relative_absorption_drop_pct": 1.2,
+          "parent_f1": 0.564,
+          "parent_f1_over_probe": 0.6548,
+          "edge_precision_26": 0.0,
+          "edge_recall_26": 0.0,
+          "tp_letter_edges": 0,
+          "n_pred_letter_edges": 10,
+          "causal_ablation": {
+            "n_absorbed_tokens_tested": 292,
+            "raw_ablation_frac_of_probe_ceiling": 0.0,
+            "recoded_ablation_frac_of_probe_ceiling": 0.0,
+            "raw_logit_drop_frac": 0.0,
+            "recoded_logit_drop_frac": -0.0
+          },
+          "revived_word_examples": []
+        },
+        "high_recall": {
+          "stats": {
+            "n_edges": 15775,
+            "n_children": 7139,
+            "min_proj_ratio": 0.48,
+            "min_silent_rate": 0.6
+          },
+          "l0": 127.345,
+          "l0_inflation_pct": 50.41,
+          "delta_ce": 0.000327,
+          "max_recon_diff": 3.0517578125e-05,
+          "absorption_rate": 0.1492,
+          "relative_absorption_drop_pct": 5.69,
+          "parent_f1": 0.5191,
+          "parent_f1_over_probe": 0.6026,
+          "edge_precision_26": 0.0172,
+          "edge_recall_26": 0.0014,
+          "tp_letter_edges": 1,
+          "n_pred_letter_edges": 58,
+          "causal_ablation": {
+            "n_absorbed_tokens_tested": 292,
+            "raw_ablation_frac_of_probe_ceiling": 0.0,
+            "recoded_ablation_frac_of_probe_ceiling": 0.0069,
+            "raw_logit_drop_frac": 0.0,
+            "recoded_logit_drop_frac": 0.0462
+          },
+          "revived_word_examples": [
+            {
+              "letter": "I",
+              "parent_latent": 56051,
+              "n_revived_words": 2,
+              "sample_words": [
+                "incre",
+                "iii"
+              ]
+            },
+            {
+              "letter": "Q",
+              "parent_latent": 39505,
+              "n_revived_words": 2,
+              "sample_words": [
+                "QString",
+                "Qing"
+              ]
+            },
+            {
+              "letter": "U",
+              "parent_latent": 13443,
+              "n_revived_words": 2,
+              "sample_words": [
+                "unatt",
+                "unexpl"
+              ]
+            },
+            {
+              "letter": "L",
+              "parent_latent": 13677,
+              "n_revived_words": 1,
+              "sample_words": [
+                "lessons"
+              ]
+            },
+            {
+              "letter": "N",
+              "parent_latent": 39710,
+              "n_revived_words": 1,
+              "sample_words": [
+                "nicht"
+              ]
+            },
+            {
+              "letter": "P",
+              "parent_latent": 39564,
+              "n_revived_words": 1,
+              "sample_words": [
+                "publish"
+              ]
+            }
+          ]
+        }
+      },
+      "b2_random_control": {
+        "n_edges": 11379,
+        "absorption_rate": 0.1562,
+        "relative_absorption_drop_pct": 1.26,
+        "parent_f1": 0.5154
+      },
+      "b3_supervised_oracle": {
+        "n_edges": 492,
+        "l0": 85.261,
+        "delta_ce": 0.000327,
+        "absorption_rate": 0.0614,
+        "relative_absorption_drop_pct": 61.19,
+        "parent_f1": 0.393,
+        "causal_ablation": {
+          "n_absorbed_tokens_tested": 292,
+          "raw_ablation_frac_of_probe_ceiling": 0.0,
+          "recoded_ablation_frac_of_probe_ceiling": 0.1977,
+          "raw_logit_drop_frac": 0.0,
+          "recoded_logit_drop_frac": 1.9906
+        }
+      }
+    }
+  },
+  "total_elapsed_sec": 681.8
+}
