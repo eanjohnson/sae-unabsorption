@@ -1,165 +1,141 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="305" viewBox="0 0 760 305">
-<defs>
-  <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1A1D21"/>
-  </marker>
-  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1B7F6B"/>
-  </marker>
-  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#C84B31"/>
-  </marker>
-  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1F5A9E"/>
-  </marker>
-</defs>
-<rect width="760" height="305" fill="#FFFFFF"/>
-<text x="18.00" y="18.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="10.2" font-weight="normal" fill="#1A1D21" text-anchor="start"><tspan font-weight="bold">(a)</tspan> 26-Letter Absorption (first_letter_26)</text>
-<rect x="248" y="41" width="115" height="16" rx="3" fill="#EEF7F5" stroke="#1B7F6B" stroke-width="0.45" stroke-opacity="0.4"/>
-<text x="305.50" y="51.50" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="6.9" font-weight="bold" font-style="italic" fill="#1B7F6B" text-anchor="middle">←↑ Better (low abs, high F1)</text>
-<line x1="56.00" y1="38" x2="56.00" y2="250" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="56.00" y1="250" x2="56.00" y2="253.5" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="56.00" y="263.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="middle">0%</text>
-<line x1="115.62" y1="38" x2="115.62" y2="250" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="115.62" y1="250" x2="115.62" y2="253.5" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="115.62" y="263.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="middle">5%</text>
-<line x1="175.23" y1="38" x2="175.23" y2="250" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="175.23" y1="250" x2="175.23" y2="253.5" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="175.23" y="263.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="middle">10%</text>
-<line x1="234.85" y1="38" x2="234.85" y2="250" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="234.85" y1="250" x2="234.85" y2="253.5" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="234.85" y="263.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="middle">15%</text>
-<line x1="294.46" y1="38" x2="294.46" y2="250" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="294.46" y1="250" x2="294.46" y2="253.5" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="294.46" y="263.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="middle">20%</text>
-<line x1="354.08" y1="38" x2="354.08" y2="250" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="354.08" y1="250" x2="354.08" y2="253.5" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="354.08" y="263.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="middle">25%</text>
-<line x1="56" y1="232.90" x2="366" y2="232.90" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="52.5" y1="232.90" x2="56" y2="232.90" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="50.00" y="235.90" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="end">0.15</text>
-<line x1="56" y1="198.71" x2="366" y2="198.71" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="52.5" y1="198.71" x2="56" y2="198.71" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="50.00" y="201.71" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="end">0.25</text>
-<line x1="56" y1="164.52" x2="366" y2="164.52" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="52.5" y1="164.52" x2="56" y2="164.52" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="50.00" y="167.52" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="end">0.35</text>
-<line x1="56" y1="130.32" x2="366" y2="130.32" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="52.5" y1="130.32" x2="56" y2="130.32" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="50.00" y="133.32" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="end">0.45</text>
-<line x1="56" y1="96.13" x2="366" y2="96.13" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="52.5" y1="96.13" x2="56" y2="96.13" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="50.00" y="99.13" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="end">0.55</text>
-<line x1="56" y1="61.94" x2="366" y2="61.94" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="52.5" y1="61.94" x2="56" y2="61.94" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="50.00" y="64.94" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="end">0.65</text>
-<line x1="56" y1="38" x2="56" y2="250" stroke="#1A1D21" stroke-width="0.95"/>
-<line x1="56" y1="250" x2="366" y2="250" stroke="#1A1D21" stroke-width="0.95"/>
-<text x="211.00" y="278.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.5" font-weight="normal" font-style="normal" fill="#1A1D21" text-anchor="middle">Held-Out Feature Absorption Rate (↓ lower is better)</text>
-<text x="18.00" y="144.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.5" font-weight="normal" font-style="normal" fill="#1A1D21" text-anchor="middle" transform="rotate(-90 18.00 144.00)">Held-Out Parent F1 (↑ higher is better)</text>
-<path d="M 274.19 102.83 L 322.60 149.88 L 309.84 190.06" fill="none" stroke="#975A16" stroke-width="1.5" stroke-dasharray="4,2.5"/>
-<polygon points="274.2,98.6 278.4,106.3 270.0,106.3" fill="#975A16" stroke="#FFFFFF" stroke-width="0.6"/>
-<text x="279.19" y="97.83" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="6.9" font-weight="normal" font-style="normal" fill="#975A16" text-anchor="start">Mat L0=43</text>
-<polygon points="322.6,145.7 326.8,153.4 318.4,153.4" fill="#975A16" stroke="#FFFFFF" stroke-width="0.6"/>
-<text x="316.60" y="160.88" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="6.9" font-weight="normal" font-style="normal" fill="#975A16" text-anchor="end">Mat L0=85</text>
-<polygon points="309.8,185.9 314.0,193.6 305.6,193.6" fill="#975A16" stroke="#FFFFFF" stroke-width="0.6"/>
-<text x="314.84" y="185.06" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="6.9" font-weight="normal" font-style="normal" fill="#975A16" text-anchor="start">Mat L0=171</text>
-<line x1="214.10" y1="105.02" x2="99.58" y2="89.77" stroke="#1B7F6B" stroke-width="1.0" stroke-dasharray="2,2" opacity="0.65"/>
-<circle cx="214.10" cy="105.02" r="4.0" fill="#6B7280" stroke="#FFFFFF" stroke-width="0.7"/>
-<circle cx="95.58" cy="198.50" r="4.0" fill="#C84B31" stroke="#FFFFFF" stroke-width="0.7"/>
-<circle cx="189.54" cy="113.94" r="4.0" fill="#1F5A9E" stroke="#FFFFFF" stroke-width="0.7"/>
-<circle cx="95.58" cy="89.77" r="4.0" fill="#1B7F6B" stroke="#FFFFFF" stroke-width="0.7"/>
-<line x1="268.95" y1="99.58" x2="80.75" y2="69.49" stroke="#1B7F6B" stroke-width="1.0" stroke-dasharray="2,2" opacity="0.65"/>
-<rect x="265.35" y="95.98" width="7.2" height="7.2" fill="#6B7280" stroke="#FFFFFF" stroke-width="0.7"/>
-<rect x="73.15" y="238.50" width="7.2" height="7.2" fill="#C84B31" stroke="#FFFFFF" stroke-width="0.7"/>
-<rect x="236.25" y="126.41" width="7.2" height="7.2" fill="#1F5A9E" stroke="#FFFFFF" stroke-width="0.7"/>
-<rect x="73.15" y="65.89" width="7.2" height="7.2" fill="#1B7F6B" stroke="#FFFFFF" stroke-width="0.7"/>
-<line x1="244.62" y1="88.91" x2="119.62" y2="72.88" stroke="#1B7F6B" stroke-width="1.0" stroke-dasharray="2,2" opacity="0.65"/>
-<polygon points="244.6,84.1 249.4,88.9 244.6,93.7 239.8,88.9" fill="#6B7280" stroke="#FFFFFF" stroke-width="0.7"/>
-<polygon points="115.6,155.9 120.4,160.7 115.6,165.5 110.8,160.7" fill="#C84B31" stroke="#FFFFFF" stroke-width="0.7"/>
-<polygon points="230.9,92.9 235.7,97.7 230.9,102.5 226.1,97.7" fill="#1F5A9E" stroke="#FFFFFF" stroke-width="0.7"/>
-<polygon points="115.6,68.1 120.4,72.9 115.6,77.7 110.8,72.9" fill="#1B7F6B" stroke="#FFFFFF" stroke-width="0.7"/>
-<text x="78.27" y="58.46" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="7.1" font-weight="bold" font-style="normal" fill="#1B7F6B" text-anchor="start">Std 16k (1.7%, .63)</text>
-<text x="123.62" y="74.88" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="7.1" font-weight="bold" font-style="normal" fill="#1B7F6B" text-anchor="start">JReLU 65k (5.0%, .62)</text>
-<text x="103.35" y="94.63" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="7.1" font-weight="normal" font-style="normal" fill="#1B7F6B" text-anchor="start">JReLU 16k (3.3%, .57)</text>
-<text x="91.81" y="222.65" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="7.2" font-weight="normal" font-style="italic" fill="#C84B31" text-anchor="start">Ungated collapses F1</text>
-<text x="394.00" y="18.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="10.2" font-weight="normal" fill="#1A1D21" text-anchor="start"><tspan font-weight="bold">(b)</tspan> 8-Category Semantic Hypernyms (semantic_8)</text>
-<rect x="624" y="41" width="115" height="16" rx="3" fill="#EEF7F5" stroke="#1B7F6B" stroke-width="0.45" stroke-opacity="0.4"/>
-<text x="681.50" y="51.50" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="6.9" font-weight="bold" font-style="italic" fill="#1B7F6B" text-anchor="middle">←↑ Better (low abs, high F1)</text>
-<line x1="432.00" y1="38" x2="432.00" y2="250" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="432.00" y1="250" x2="432.00" y2="253.5" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="432.00" y="263.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="middle">0%</text>
-<line x1="491.62" y1="38" x2="491.62" y2="250" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="491.62" y1="250" x2="491.62" y2="253.5" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="491.62" y="263.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="middle">5%</text>
-<line x1="551.23" y1="38" x2="551.23" y2="250" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="551.23" y1="250" x2="551.23" y2="253.5" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="551.23" y="263.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="middle">10%</text>
-<line x1="610.85" y1="38" x2="610.85" y2="250" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="610.85" y1="250" x2="610.85" y2="253.5" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="610.85" y="263.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="middle">15%</text>
-<line x1="670.46" y1="38" x2="670.46" y2="250" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="670.46" y1="250" x2="670.46" y2="253.5" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="670.46" y="263.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="middle">20%</text>
-<line x1="730.08" y1="38" x2="730.08" y2="250" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="730.08" y1="250" x2="730.08" y2="253.5" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="730.08" y="263.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="middle">25%</text>
-<line x1="432" y1="230.12" x2="742" y2="230.12" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="428.5" y1="230.12" x2="432" y2="230.12" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="426.00" y="233.12" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="end">0.40</text>
-<line x1="432" y1="197.00" x2="742" y2="197.00" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="428.5" y1="197.00" x2="432" y2="197.00" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="426.00" y="200.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="end">0.50</text>
-<line x1="432" y1="163.88" x2="742" y2="163.88" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="428.5" y1="163.88" x2="432" y2="163.88" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="426.00" y="166.88" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="end">0.60</text>
-<line x1="432" y1="130.75" x2="742" y2="130.75" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="428.5" y1="130.75" x2="432" y2="130.75" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="426.00" y="133.75" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="end">0.70</text>
-<line x1="432" y1="97.62" x2="742" y2="97.62" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="428.5" y1="97.62" x2="432" y2="97.62" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="426.00" y="100.62" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="end">0.80</text>
-<line x1="432" y1="64.50" x2="742" y2="64.50" stroke="#E5E7EB" stroke-width="0.7" stroke-dasharray="2,2"/>
-<line x1="428.5" y1="64.50" x2="432" y2="64.50" stroke="#1A1D21" stroke-width="0.8"/>
-<text x="426.00" y="67.50" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.0" font-weight="normal" font-style="normal" fill="#4B5563" text-anchor="end">0.90</text>
-<line x1="432" y1="38" x2="432" y2="250" stroke="#1A1D21" stroke-width="0.95"/>
-<line x1="432" y1="250" x2="742" y2="250" stroke="#1A1D21" stroke-width="0.95"/>
-<text x="587.00" y="278.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.5" font-weight="normal" font-style="normal" fill="#1A1D21" text-anchor="middle">Held-Out Feature Absorption Rate (↓ lower is better)</text>
-<text x="394.00" y="144.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="8.5" font-weight="normal" font-style="normal" fill="#1A1D21" text-anchor="middle" transform="rotate(-90 394.00 144.00)">Held-Out Parent F1 (↑ higher is better)</text>
-<path d="M 560.05 90.11 L 598.21 112.60 L 532.75 99.25" fill="none" stroke="#975A16" stroke-width="1.5" stroke-dasharray="4,2.5"/>
-<polygon points="560.1,85.9 564.3,93.6 555.9,93.6" fill="#975A16" stroke="#FFFFFF" stroke-width="0.6"/>
-<text x="565.05" y="85.11" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="6.9" font-weight="normal" font-style="normal" fill="#975A16" text-anchor="start">Mat L0=43</text>
-<polygon points="598.2,108.4 602.4,116.1 594.0,116.1" fill="#975A16" stroke="#FFFFFF" stroke-width="0.6"/>
-<text x="603.21" y="122.60" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="6.9" font-weight="normal" font-style="normal" fill="#975A16" text-anchor="start">Mat L0=85</text>
-<polygon points="532.8,95.0 537.0,102.7 528.5,102.7" fill="#975A16" stroke="#FFFFFF" stroke-width="0.6"/>
-<text x="526.75" y="103.25" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="6.9" font-weight="normal" font-style="normal" fill="#975A16" text-anchor="end">Mat L0=171</text>
-<line x1="684.41" y1="126.51" x2="436.00" y2="63.37" stroke="#1B7F6B" stroke-width="1.0" stroke-dasharray="2,2" opacity="0.65"/>
-<circle cx="684.41" cy="126.51" r="4.0" fill="#6B7280" stroke="#FFFFFF" stroke-width="0.7"/>
-<circle cx="432.00" cy="214.85" r="4.0" fill="#C84B31" stroke="#FFFFFF" stroke-width="0.7"/>
-<circle cx="578.06" cy="118.29" r="4.0" fill="#1F5A9E" stroke="#FFFFFF" stroke-width="0.7"/>
-<circle cx="432.00" cy="63.37" r="4.0" fill="#1B7F6B" stroke="#FFFFFF" stroke-width="0.7"/>
-<line x1="667.00" y1="127.14" x2="436.00" y2="63.24" stroke="#1B7F6B" stroke-width="1.0" stroke-dasharray="2,2" opacity="0.65"/>
-<rect x="663.40" y="123.54" width="7.2" height="7.2" fill="#6B7280" stroke="#FFFFFF" stroke-width="0.7"/>
-<rect x="428.40" y="236.40" width="7.2" height="7.2" fill="#C84B31" stroke="#FFFFFF" stroke-width="0.7"/>
-<rect x="551.57" y="119.93" width="7.2" height="7.2" fill="#1F5A9E" stroke="#FFFFFF" stroke-width="0.7"/>
-<rect x="428.40" y="59.64" width="7.2" height="7.2" fill="#1B7F6B" stroke="#FFFFFF" stroke-width="0.7"/>
-<line x1="699.32" y1="106.34" x2="447.45" y2="55.39" stroke="#1B7F6B" stroke-width="1.0" stroke-dasharray="2,2" opacity="0.65"/>
-<polygon points="699.3,101.5 704.1,106.3 699.3,111.1 694.5,106.3" fill="#6B7280" stroke="#FFFFFF" stroke-width="0.7"/>
-<polygon points="443.4,163.5 448.2,168.3 443.4,173.1 438.6,168.3" fill="#C84B31" stroke="#FFFFFF" stroke-width="0.7"/>
-<polygon points="548.8,78.6 553.6,83.4 548.8,88.2 544.0,83.4" fill="#1F5A9E" stroke="#FFFFFF" stroke-width="0.7"/>
-<polygon points="443.4,50.6 448.2,55.4 443.4,60.2 438.6,55.4" fill="#1B7F6B" stroke="#FFFFFF" stroke-width="0.7"/>
-<text x="451.92" y="52.56" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="7.1" font-weight="bold" font-style="normal" fill="#1B7F6B" text-anchor="start">JReLU 65k (1.0%, .93)</text>
-<text x="440.00" y="73.51" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="7.1" font-weight="normal" font-style="normal" fill="#1B7F6B" text-anchor="start">16k SAEs (0.0%, .90)</text>
-<text x="546.85" y="74.38" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="7.1" font-weight="bold" font-style="normal" fill="#1F5A9E" text-anchor="middle">Probe-Free 65k (9.8%, .84)</text>
-<text x="455.88" y="226.81" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="7.2" font-weight="normal" font-style="italic" fill="#C84B31" text-anchor="start">Ungated collapses F1</text>
-<circle cx="34" cy="291" r="3.4" fill="#1B7F6B"/>
-<text x="41.00" y="294.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#1A1D21" text-anchor="start">Gated Probe (Ours)</text>
-<circle cx="141.0" cy="291" r="3.4" fill="#1F5A9E"/>
-<text x="148.00" y="294.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#1A1D21" text-anchor="start">Gated Resid (Probe-Free)</text>
-<circle cx="275.0" cy="291" r="3.4" fill="#6B7280"/>
-<text x="282.00" y="294.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#1A1D21" text-anchor="start">Raw Frozen SAE</text>
-<circle cx="364.0" cy="291" r="3.4" fill="#C84B31"/>
-<text x="371.00" y="294.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#1A1D21" text-anchor="start">Ungated Surgery</text>
-<circle cx="457.5" cy="291" r="3.4" fill="#975A16"/>
-<text x="464.50" y="294.00" font-family="Liberation Serif, Georgia, Times New Roman, serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#1A1D21" text-anchor="start">Official Retrained Matryoshka</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="312" viewBox="0 0 760 312" font-family="Liberation Serif, Georgia, Times New Roman, serif">
+<rect width="760" height="312" fill="#FFFFFF"/>
+<text x="18.00" y="18.00" font-size="10.0" text-anchor="start" fill="#1E242B"><tspan font-weight="bold">(a)</tspan> Pythia-160M (<tspan font-style="italic">semantic_8</tspan>): vs. Retrained Matryoshka 16k</text>
+<rect x="248" y="41" width="115" height="16" rx="3" fill="#EEF7F5" stroke="#0F766E" stroke-width="0.45" stroke-opacity="0.4"/>
+<text x="305.50" y="51.50" font-size="6.9" text-anchor="middle" font-weight="bold" font-style="italic" fill="#0F766E" font-family="Liberation Serif, Georgia, Times New Roman, serif">←↑ Better (low abs, high F1)</text>
+<line x1="56.00" y1="38" x2="56.00" y2="250" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="56.00" y1="250" x2="56.00" y2="253.5" stroke="#1E242B" stroke-width="0.8"/>
+<text x="56.00" y="263.00" font-size="8.0" text-anchor="middle" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">0%</text>
+<line x1="115.62" y1="38" x2="115.62" y2="250" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="115.62" y1="250" x2="115.62" y2="253.5" stroke="#1E242B" stroke-width="0.8"/>
+<text x="115.62" y="263.00" font-size="8.0" text-anchor="middle" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">5%</text>
+<line x1="175.23" y1="38" x2="175.23" y2="250" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="175.23" y1="250" x2="175.23" y2="253.5" stroke="#1E242B" stroke-width="0.8"/>
+<text x="175.23" y="263.00" font-size="8.0" text-anchor="middle" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">10%</text>
+<line x1="234.85" y1="38" x2="234.85" y2="250" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="234.85" y1="250" x2="234.85" y2="253.5" stroke="#1E242B" stroke-width="0.8"/>
+<text x="234.85" y="263.00" font-size="8.0" text-anchor="middle" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">15%</text>
+<line x1="294.46" y1="38" x2="294.46" y2="250" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="294.46" y1="250" x2="294.46" y2="253.5" stroke="#1E242B" stroke-width="0.8"/>
+<text x="294.46" y="263.00" font-size="8.0" text-anchor="middle" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">20%</text>
+<line x1="354.08" y1="38" x2="354.08" y2="250" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="354.08" y1="250" x2="354.08" y2="253.5" stroke="#1E242B" stroke-width="0.8"/>
+<text x="354.08" y="263.00" font-size="8.0" text-anchor="middle" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">25%</text>
+<line x1="56" y1="230.12" x2="366" y2="230.12" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="52.5" y1="230.12" x2="56" y2="230.12" stroke="#1E242B" stroke-width="0.8"/>
+<text x="50.00" y="233.12" font-size="8.0" text-anchor="end" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">0.40</text>
+<line x1="56" y1="197.00" x2="366" y2="197.00" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="52.5" y1="197.00" x2="56" y2="197.00" stroke="#1E242B" stroke-width="0.8"/>
+<text x="50.00" y="200.00" font-size="8.0" text-anchor="end" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">0.50</text>
+<line x1="56" y1="163.88" x2="366" y2="163.88" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="52.5" y1="163.88" x2="56" y2="163.88" stroke="#1E242B" stroke-width="0.8"/>
+<text x="50.00" y="166.88" font-size="8.0" text-anchor="end" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">0.60</text>
+<line x1="56" y1="130.75" x2="366" y2="130.75" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="52.5" y1="130.75" x2="56" y2="130.75" stroke="#1E242B" stroke-width="0.8"/>
+<text x="50.00" y="133.75" font-size="8.0" text-anchor="end" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">0.70</text>
+<line x1="56" y1="97.62" x2="366" y2="97.62" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="52.5" y1="97.62" x2="56" y2="97.62" stroke="#1E242B" stroke-width="0.8"/>
+<text x="50.00" y="100.62" font-size="8.0" text-anchor="end" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">0.80</text>
+<line x1="56" y1="64.50" x2="366" y2="64.50" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="52.5" y1="64.50" x2="56" y2="64.50" stroke="#1E242B" stroke-width="0.8"/>
+<text x="50.00" y="67.50" font-size="8.0" text-anchor="end" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">0.90</text>
+<line x1="56" y1="38" x2="56" y2="250" stroke="#1E242B" stroke-width="0.95"/>
+<line x1="56" y1="250" x2="366" y2="250" stroke="#1E242B" stroke-width="0.95"/>
+<text x="211.00" y="278.00" font-size="8.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1E242B" font-family="Liberation Serif, Georgia, Times New Roman, serif">Held-Out Feature Absorption Rate (↓ lower is better)</text>
+<text x="18.00" y="144.00" font-size="8.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1E242B" font-family="Liberation Serif, Georgia, Times New Roman, serif" transform="rotate(-90 18.00 144.00)">Held-Out Parent F1 (↑ higher is better)</text>
+<path d="M 184.05 90.11 L 222.21 112.60 L 156.75 99.25" fill="none" stroke="#B45309" stroke-width="1.5" stroke-dasharray="4,2.5"/>
+<polygon points="184.1,85.9 188.3,93.6 179.9,93.6" fill="#B45309" stroke="#FFFFFF" stroke-width="0.6"/>
+<text x="189.05" y="85.11" font-size="6.9" text-anchor="start" font-weight="normal" font-style="normal" fill="#B45309" font-family="Liberation Serif, Georgia, Times New Roman, serif">Mat L0=43</text>
+<polygon points="222.2,108.4 226.4,116.1 218.0,116.1" fill="#B45309" stroke="#FFFFFF" stroke-width="0.6"/>
+<text x="227.21" y="122.60" font-size="6.9" text-anchor="start" font-weight="normal" font-style="normal" fill="#B45309" font-family="Liberation Serif, Georgia, Times New Roman, serif">Mat L0=85</text>
+<polygon points="156.8,95.0 160.9,102.7 152.6,102.7" fill="#B45309" stroke="#FFFFFF" stroke-width="0.6"/>
+<text x="150.75" y="103.25" font-size="6.9" text-anchor="end" font-weight="normal" font-style="normal" fill="#B45309" font-family="Liberation Serif, Georgia, Times New Roman, serif">Mat L0=171</text>
+<line x1="308.41" y1="126.51" x2="60.00" y2="63.37" stroke="#0F766E" stroke-width="1.0" stroke-dasharray="2,2" opacity="0.6"/>
+<circle cx="308.41" cy="126.51" r="4.0" fill="#64748B" stroke="#FFFFFF" stroke-width="0.7"/>
+<circle cx="56.00" cy="214.85" r="4.0" fill="#C0392B" stroke="#FFFFFF" stroke-width="0.7"/>
+<circle cx="202.06" cy="118.29" r="4.0" fill="#1D5B9B" stroke="#FFFFFF" stroke-width="0.7"/>
+<circle cx="56.00" cy="63.37" r="4.0" fill="#0F766E" stroke="#FFFFFF" stroke-width="0.7"/>
+<line x1="291.00" y1="127.14" x2="60.00" y2="63.24" stroke="#0F766E" stroke-width="1.0" stroke-dasharray="2,2" opacity="0.6"/>
+<rect x="287.40" y="123.54" width="7.2" height="7.2" fill="#64748B" stroke="#FFFFFF" stroke-width="0.7"/>
+<rect x="52.40" y="236.40" width="7.2" height="7.2" fill="#C0392B" stroke="#FFFFFF" stroke-width="0.7"/>
+<rect x="175.57" y="119.93" width="7.2" height="7.2" fill="#1D5B9B" stroke="#FFFFFF" stroke-width="0.7"/>
+<rect x="52.40" y="59.64" width="7.2" height="7.2" fill="#0F766E" stroke="#FFFFFF" stroke-width="0.7"/>
+<line x1="323.32" y1="106.34" x2="71.45" y2="55.39" stroke="#0F766E" stroke-width="1.0" stroke-dasharray="2,2" opacity="0.6"/>
+<polygon points="323.3,101.5 328.1,106.3 323.3,111.1 318.5,106.3" fill="#64748B" stroke="#FFFFFF" stroke-width="0.7"/>
+<polygon points="67.4,163.5 72.2,168.3 67.4,173.1 62.6,168.3" fill="#C0392B" stroke="#FFFFFF" stroke-width="0.7"/>
+<polygon points="172.8,78.6 177.6,83.4 172.8,88.2 168.0,83.4" fill="#1D5B9B" stroke="#FFFFFF" stroke-width="0.7"/>
+<polygon points="67.4,50.6 72.2,55.4 67.4,60.2 62.6,55.4" fill="#0F766E" stroke="#FFFFFF" stroke-width="0.7"/>
+<text x="75.92" y="52.56" font-size="7.1" text-anchor="start" font-weight="bold" font-style="normal" fill="#0F766E" font-family="Liberation Serif, Georgia, Times New Roman, serif">JReLU 65k (1.0%, .93)</text>
+<text x="64.00" y="75.51" font-size="7.1" text-anchor="start" font-weight="normal" font-style="normal" fill="#0F766E" font-family="Liberation Serif, Georgia, Times New Roman, serif">16k SAEs (0.0%, .90)</text>
+<text x="174.85" y="73.38" font-size="7.0" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1D5B9B" font-family="Liberation Serif, Georgia, Times New Roman, serif">Probe-Free 65k (9.8%, .84)</text>
+<text x="82.46" y="226.81" font-size="7.2" text-anchor="start" font-weight="normal" font-style="italic" fill="#C0392B" font-family="Liberation Serif, Georgia, Times New Roman, serif">Ungated collapses F1</text>
+<text x="396.00" y="18.00" font-size="10.0" text-anchor="start" fill="#1E242B"><tspan font-weight="bold">(b)</tspan> Qwen2.5-7B-Instruct (7.6B): 131k BatchTopK vs. Matryoshka 65k</text>
+<rect x="626" y="40" width="115" height="16" rx="3" fill="#EEF7F5" stroke="#0F766E" stroke-width="0.45" stroke-opacity="0.4"/>
+<text x="683.50" y="50.50" font-size="6.9" text-anchor="middle" font-weight="bold" font-style="italic" fill="#0F766E" font-family="Liberation Serif, Georgia, Times New Roman, serif">←↑ Better (low abs, high F1)</text>
+<line x1="451.97" y1="38" x2="451.97" y2="250" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="451.97" y1="250" x2="451.97" y2="253.5" stroke="#1E242B" stroke-width="0.8"/>
+<text x="451.97" y="263.00" font-size="8.0" text-anchor="middle" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">0%</text>
+<line x1="496.90" y1="38" x2="496.90" y2="250" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="496.90" y1="250" x2="496.90" y2="253.5" stroke="#1E242B" stroke-width="0.8"/>
+<text x="496.90" y="263.00" font-size="8.0" text-anchor="middle" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">2%</text>
+<line x1="541.83" y1="38" x2="541.83" y2="250" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="541.83" y1="250" x2="541.83" y2="253.5" stroke="#1E242B" stroke-width="0.8"/>
+<text x="541.83" y="263.00" font-size="8.0" text-anchor="middle" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">4%</text>
+<line x1="586.75" y1="38" x2="586.75" y2="250" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="586.75" y1="250" x2="586.75" y2="253.5" stroke="#1E242B" stroke-width="0.8"/>
+<text x="586.75" y="263.00" font-size="8.0" text-anchor="middle" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">6%</text>
+<line x1="631.68" y1="38" x2="631.68" y2="250" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="631.68" y1="250" x2="631.68" y2="253.5" stroke="#1E242B" stroke-width="0.8"/>
+<text x="631.68" y="263.00" font-size="8.0" text-anchor="middle" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">8%</text>
+<line x1="676.61" y1="38" x2="676.61" y2="250" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="676.61" y1="250" x2="676.61" y2="253.5" stroke="#1E242B" stroke-width="0.8"/>
+<text x="676.61" y="263.00" font-size="8.0" text-anchor="middle" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">10%</text>
+<line x1="721.54" y1="38" x2="721.54" y2="250" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="721.54" y1="250" x2="721.54" y2="253.5" stroke="#1E242B" stroke-width="0.8"/>
+<text x="721.54" y="263.00" font-size="8.0" text-anchor="middle" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">12%</text>
+<line x1="434" y1="241.69" x2="744" y2="241.69" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="430.5" y1="241.69" x2="434" y2="241.69" stroke="#1E242B" stroke-width="0.8"/>
+<text x="428.00" y="244.69" font-size="8.0" text-anchor="end" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">0.75</text>
+<line x1="434" y1="200.12" x2="744" y2="200.12" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="430.5" y1="200.12" x2="434" y2="200.12" stroke="#1E242B" stroke-width="0.8"/>
+<text x="428.00" y="203.12" font-size="8.0" text-anchor="end" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">0.80</text>
+<line x1="434" y1="158.55" x2="744" y2="158.55" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="430.5" y1="158.55" x2="434" y2="158.55" stroke="#1E242B" stroke-width="0.8"/>
+<text x="428.00" y="161.55" font-size="8.0" text-anchor="end" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">0.85</text>
+<line x1="434" y1="116.98" x2="744" y2="116.98" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="430.5" y1="116.98" x2="434" y2="116.98" stroke="#1E242B" stroke-width="0.8"/>
+<text x="428.00" y="119.98" font-size="8.0" text-anchor="end" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">0.90</text>
+<line x1="434" y1="75.41" x2="744" y2="75.41" stroke="#E5E9EF" stroke-width="0.7" stroke-dasharray="2,2"/>
+<line x1="430.5" y1="75.41" x2="434" y2="75.41" stroke="#1E242B" stroke-width="0.8"/>
+<text x="428.00" y="78.41" font-size="8.0" text-anchor="end" font-weight="normal" font-style="normal" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">0.95</text>
+<line x1="434" y1="38" x2="434" y2="250" stroke="#1E242B" stroke-width="0.95"/>
+<line x1="434" y1="250" x2="744" y2="250" stroke="#1E242B" stroke-width="0.95"/>
+<text x="589.00" y="278.00" font-size="8.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1E242B" font-family="Liberation Serif, Georgia, Times New Roman, serif">Held-Out Feature Absorption Rate (↓ lower is better)</text>
+<text x="396.00" y="144.00" font-size="8.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1E242B" font-family="Liberation Serif, Georgia, Times New Roman, serif" transform="rotate(-90 396.00 144.00)">Held-Out Parent F1 (↑ higher is better)</text>
+<line x1="434" y1="72.42" x2="744" y2="72.42" stroke="#5A6572" stroke-width="0.8" stroke-dasharray="4,3"/>
+<text x="440.00" y="68.42" font-size="7.0" text-anchor="start" font-weight="normal" font-style="italic" fill="#5A6572" font-family="Liberation Serif, Georgia, Times New Roman, serif">Linear Probe Ceiling (0.954)</text>
+<line x1="691.21" y1="139.09" x2="602.25" y2="122.55" stroke="#1D5B9B" stroke-width="1.3" stroke-dasharray="3,2"/>
+<line x1="602.25" y1="122.55" x2="451.97" y2="90.88" stroke="#0F766E" stroke-width="1.3" stroke-dasharray="3,2"/>
+<line x1="691.21" y1="139.09" x2="451.97" y2="218.41" stroke="#C0392B" stroke-width="1.0" stroke-dasharray="2,2" opacity="0.65"/>
+<polygon points="686.7,121.5 691.9,130.9 681.5,130.9" fill="#B45309" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="684.72" y="107.71" font-size="7.1" text-anchor="middle" font-weight="bold" font-style="normal" fill="#B45309" font-family="Liberation Serif, Georgia, Times New Roman, serif">Retrained 7B Matryoshka</text>
+<text x="684.72" y="116.71" font-size="6.7" text-anchor="middle" font-weight="normal" font-style="normal" fill="#B45309" font-family="Liberation Serif, Georgia, Times New Roman, serif">(10.4%, .888, L0=118)</text>
+<circle cx="691.21" cy="139.09" r="5.0" fill="#64748B" stroke="#FFFFFF" stroke-width="0.9"/>
+<text x="687.21" y="155.09" font-size="7.1" text-anchor="end" font-weight="normal" font-style="normal" fill="#64748B" font-family="Liberation Serif, Georgia, Times New Roman, serif">Raw 131k BatchTopK (10.7%, .873)</text>
+<circle cx="602.25" cy="122.55" r="5.0" fill="#1D5B9B" stroke="#FFFFFF" stroke-width="0.9"/>
+<text x="590.25" y="138.55" font-size="7.1" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1D5B9B" font-family="Liberation Serif, Georgia, Times New Roman, serif">Probe-Free Resid (6.7%, .893, +0.01% L0)</text>
+<circle cx="451.97" cy="90.88" r="5.0" fill="#0F766E" stroke="#FFFFFF" stroke-width="0.9"/>
+<text x="460.97" y="93.88" font-size="7.1" text-anchor="start" font-weight="bold" font-style="normal" fill="#0F766E" font-family="Liberation Serif, Georgia, Times New Roman, serif">Gated Probe (0.0%, .931, +0.00 FPR)</text>
+<circle cx="451.97" cy="218.41" r="5.0" fill="#C0392B" stroke="#FFFFFF" stroke-width="0.9"/>
+<text x="460.97" y="221.41" font-size="7.1" text-anchor="start" font-weight="normal" font-style="italic" fill="#C0392B" font-family="Liberation Serif, Georgia, Times New Roman, serif">Ungated (0.0%, .778, FPR +0.42!)</text>
+<circle cx="34" cy="293" r="3.4" fill="#0F766E"/>
+<text x="41.00" y="296.00" font-size="7.8" text-anchor="start" font-weight="normal" font-style="normal" fill="#1E242B" font-family="Liberation Serif, Georgia, Times New Roman, serif">Gated Probe (Ours)</text>
+<circle cx="141.0" cy="293" r="3.4" fill="#1D5B9B"/>
+<text x="148.00" y="296.00" font-size="7.8" text-anchor="start" font-weight="normal" font-style="normal" fill="#1E242B" font-family="Liberation Serif, Georgia, Times New Roman, serif">Gated Resid (Probe-Free)</text>
+<circle cx="275.0" cy="293" r="3.4" fill="#64748B"/>
+<text x="282.00" y="296.00" font-size="7.8" text-anchor="start" font-weight="normal" font-style="normal" fill="#1E242B" font-family="Liberation Serif, Georgia, Times New Roman, serif">Raw Frozen SAE</text>
+<circle cx="364.0" cy="293" r="3.4" fill="#C0392B"/>
+<text x="371.00" y="296.00" font-size="7.8" text-anchor="start" font-weight="normal" font-style="normal" fill="#1E242B" font-family="Liberation Serif, Georgia, Times New Roman, serif">Ungated Surgery</text>
+<circle cx="457.5" cy="293" r="3.4" fill="#B45309"/>
+<text x="464.50" y="296.00" font-size="7.8" text-anchor="start" font-weight="normal" font-style="normal" fill="#1E242B" font-family="Liberation Serif, Georgia, Times New Roman, serif">Official Retrained Matryoshka</text>
 </svg>
